@@ -9,7 +9,11 @@
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push",
     "db:reset": "npx prisma migrate reset --force",
-    "db:seed": "npm run db:push && npm run seed"
+    "db:seed": "npm run db:push && npm run seed",
+    "db:migrate": "prisma migrate deploy",
+    "db:deploy": "prisma db push --skip-generate",
+    "railway:setup": "npm run db:deploy && npm run db:seed",
+    "production": "npm run railway:setup && npm start"
   },
   "dependencies": {
     "@prisma/client": "^6.17.0",
