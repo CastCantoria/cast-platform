@@ -1,258 +1,99 @@
-﻿/* frontend/src/components/Header.css */
+﻿/* Styles généraux du header */
 .sacred-header {
-  background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+  background: linear-gradient(135deg, #1a472a 0%, #2e8b57 50%, #3cb371 100%);
   color: white;
   padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   position: relative;
+  z-index: 1000;
+  border-bottom: 3px solid #8b4513;
 }
 
 .header-brand {
   display: flex;
   align-items: center;
   gap: 1rem;
-  flex-shrink: 0;
-  z-index: 1001;
   cursor: pointer;
-  transition: transform 0.3s ease;
 }
 
-.header-brand:hover {
-  transform: translateY(-2px);
-}
-
-/* Container du logo */
 .logo-container {
-  position: relative;
   width: 60px;
   height: 60px;
-  flex-shrink: 0;
-  cursor: pointer;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #8b4513;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Image du logo */
 .logo-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid white;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  transition: all 0.3s ease;
-  cursor: pointer;
 }
 
-.logo-image:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
-}
-
-/* Fallback si l'image ne charge pas */
 .logo-fallback {
   display: none;
-  width: 100%;
-  height: 100%;
-  background: white;
-  color: #4a7c59;
-  border-radius: 50%;
-  border: 3px solid white;
-  font-size: 1.8rem;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.logo-fallback:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
-}
-
-.brand-text {
-  cursor: pointer;
+  font-size: 2rem;
 }
 
 .brand-text h1 {
   margin: 0;
-  font-size: clamp(1.8rem, 4vw, 2.2rem);
-  transition: color 0.3s ease;
-  font-family: 'Times New Roman', serif;
-  font-weight: normal;
+  font-size: 2rem;
+  font-weight: bold;
   letter-spacing: 2px;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-  line-height: 1.1;
 }
 
-.brand-text:hover h1 {
-  color: rgba(255,255,255,0.9);
-}
-
-/* Texte gothique Unicode */
 .gothic-unicode {
   margin: 0;
-  font-style: normal;
-  opacity: 0.95;
-  font-size: clamp(0.8rem, 2vw, 1rem);
-  transition: opacity 0.3s ease;
-  font-family: 'Times New Roman', serif;
-  letter-spacing: 0.5px;
-  color: #f0f8ff;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
-  margin-top: 0.3rem;
-  line-height: 1.2;
-}
-
-.brand-text:hover .gothic-unicode {
-  opacity: 1;
-  color: #ffffff;
-}
-
-/* Menu Burger Musical */
-.menu-burger-music {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem;
-  width: 50px;
-  height: 50px;
-  position: relative;
-  z-index: 1001;
-  font-size: 1.8rem;
-  transition: all 0.3s ease;
-  border-radius: 50%;
-  color: #e8f5e8;
-}
-
-.menu-burger-music:hover {
-  background: rgba(232, 245, 232, 0.1);
-  transform: scale(1.1);
-}
-
-.music-icon {
-  display: block;
-  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.music-icon.open {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.8) rotate(-90deg);
-}
-
-.music-icon.closed {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1) rotate(0deg);
-}
-
-.menu-burger-music.active .music-icon.open {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1) rotate(0deg);
-}
-
-.menu-burger-music.active .music-icon.closed {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.8) rotate(90deg);
-}
-
-/* Animation de vibration musicale */
-@keyframes musicVibrate {
-  0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-  25% { transform: translate(-50%, -50%) scale(1.1) rotate(-5deg); }
-  50% { transform: translate(-50%, -50%) scale(1.05) rotate(5deg); }
-  75% { transform: translate(-50%, -50%) scale(1.1) rotate(-3deg); }
-}
-
-.menu-burger-music:hover .music-icon.closed {
-  animation: musicVibrate 0.6s ease;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  letter-spacing: 1px;
 }
 
 /* Navigation */
 .sacred-navigation {
   display: flex;
-  gap: 2rem;
   align-items: center;
-  transition: all 0.3s ease;
+  gap: 2rem;
+  margin-left: auto;
 }
 
 .sacred-navigation a {
   color: white;
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.5rem 1rem;
   border-radius: 5px;
   transition: all 0.3s ease;
-  font-size: 1rem;
-  position: relative;
-  font-family: 'Times New Roman', serif;
-  letter-spacing: 0.5px;
 }
 
 .sacred-navigation a:hover {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   transform: translateY(-2px);
 }
 
-.login-btn {
-  background: rgba(255,255,255,0.2);
-  border: 1px solid white;
-  font-family: 'Times New Roman', serif;
-}
-
-.login-btn:hover {
-  background: rgba(255,255,255,0.3);
-}
-
-/* Navigation avec icônes */
-.sacred-navigation a span {
-  font-size: 1.2rem;
-  margin-right: 0.8rem;
-  transition: transform 0.3s ease;
-}
-
-.sacred-navigation a:hover span {
-  transform: scale(1.2);
-}
-
-/* Overlay */
-.menu-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
-  z-index: 998;
-  display: none;
-}
-
-/* ===== STYLES POUR LES DROPDOWNS ===== */
-
+/* Dropdowns */
 .nav-dropdown {
   position: relative;
-  display: inline-block;
 }
 
 .dropdown-toggle {
   background: none;
   border: none;
-  color: inherit;
-  font-family: inherit;
-  font-size: inherit;
-  cursor: pointer;
-  padding: 1rem 1.5rem;
-  width: 100%;
-  text-align: left;
+  color: white;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
   transition: all 0.3s ease;
+  font-size: 1rem;
 }
 
 .dropdown-toggle:hover {
@@ -260,8 +101,7 @@
 }
 
 .dropdown-arrow {
-  margin-left: auto;
-  font-size: 0.8em;
+  font-size: 0.8rem;
   transition: transform 0.3s ease;
 }
 
@@ -272,17 +112,17 @@
 .dropdown-menu {
   position: absolute;
   top: 100%;
-  left: 0;
-  background: linear-gradient(135deg, #2c1a4d 0%, #1a0d2c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  right: 0;
+  background: white;
+  color: #333;
   border-radius: 8px;
-  min-width: 220px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  min-width: 200px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
   transition: all 0.3s ease;
-  z-index: 1000;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
 }
 
 .dropdown-menu.active {
@@ -292,14 +132,14 @@
 }
 
 .dropdown-menu a {
+  color: #333;
+  padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.2rem;
-  color: inherit;
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.3s ease;
+  transition: background 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 .dropdown-menu a:last-child {
@@ -307,219 +147,150 @@
 }
 
 .dropdown-menu a:hover {
-  background: rgba(255, 255, 255, 0.1);
-  padding-left: 1.5rem;
+  background: #f8f9fa;
 }
 
-/* ===== STYLES POUR LE MENU UTILISATEUR ===== */
-
-/* Menu utilisateur connecté */
-.user-menu .user-avatar-toggle {
+/* Styles pour l'icône de connexion personnalisée */
+.login-icon-container {
+  position: relative;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 25px;
-  background: linear-gradient(135deg, #4a7c59 0%, #5d9c6e 100%);
-  color: white;
-  border: none;
-  transition: all 0.3s ease;
-  font-family: 'Times New Roman', serif;
-  letter-spacing: 0.5px;
+  justify-content: center;
 }
 
-.user-avatar {
-  width: 35px;
-  height: 35px;
+.login-icon-image {
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  color: #4a7c59;
+  object-fit: cover;
+  border: 2px solid #2E8B57;
+  transition: all 0.3s ease;
+}
+
+.login-icon-fallback {
+  display: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2E8B57;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border: 2px solid #2E8B57;
+}
+
+.login-icon-toggle:hover .login-icon-image {
+  border-color: #3CB371;
+  transform: scale(1.1);
+}
+
+/* Menu utilisateur */
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #8b4513;
+  color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  font-size: 1rem;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  transition: all 0.3s ease;
-}
-
-.user-menu .dropdown-toggle:hover {
-  background: linear-gradient(135deg, #5d9c6e 0%, #6ebc7e 100%);
-  transform: translateY(-2px);
-}
-
-.user-menu .dropdown-toggle:hover .user-avatar {
-  transform: scale(1.1);
-  border-color: rgba(255, 255, 255, 0.8);
-}
-
-/* Menu connexion non connecté */
-.login-menu .login-icon-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 25px;
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease;
-  font-family: 'Times New Roman', serif;
-  letter-spacing: 0.5px;
-}
-
-.login-icon {
-  font-size: 1.3rem;
-  width: 35px;
-  height: 35px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.3s ease;
-}
-
-.login-menu .dropdown-toggle:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: translateY(-2px);
-}
-
-.login-menu .dropdown-toggle:hover .login-icon {
-  transform: scale(1.2);
-}
-
-/* Dropdown utilisateur amélioré */
-.user-dropdown, .login-dropdown {
-  min-width: 220px;
-  right: 0;
-  left: auto;
-  background: linear-gradient(135deg, #2c1a4d 0%, #1a0d2c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 0;
-  overflow: hidden;
+  border: 2px solid white;
 }
 
 .user-info {
-  padding: 1rem 1.2rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
 }
 
 .user-info strong {
   display: block;
-  color: #ffffff;
-  font-size: 0.95rem;
-  margin-bottom: 0.3rem;
-  font-family: 'Times New Roman', serif;
+  margin-bottom: 0.25rem;
 }
 
 .user-info span {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.7);
-  font-family: 'Times New Roman', serif;
+  color: #6c757d;
 }
 
 .dropdown-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  margin: 0.3rem 0;
-}
-
-.user-dropdown a,
-.login-dropdown a {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.8rem 1.2rem;
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.3s ease;
-  font-family: 'Times New Roman', serif;
-}
-
-.user-dropdown a:last-child,
-.login-dropdown a:last-child {
-  border-bottom: none;
-}
-
-.user-dropdown a:hover,
-.login-dropdown a:hover {
-  background: rgba(255, 255, 255, 0.1);
-  padding-left: 1.5rem;
+  background: #e9ecef;
+  margin: 0.5rem 0;
 }
 
 .logout-btn {
+  width: 100%;
   background: none;
   border: none;
-  color: #ff6b6b;
-  font: inherit;
-  cursor: pointer;
-  width: 100%;
+  padding: 0.75rem 1rem;
   text-align: left;
-  padding: 0.8rem 1.2rem;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  transition: all 0.3s ease;
-  border-bottom: none !important;
-  font-family: 'Times New Roman', serif;
+  gap: 0.5rem;
+  color: #dc3545;
+  transition: background 0.2s ease;
 }
 
 .logout-btn:hover {
-  background: rgba(255, 107, 107, 0.1);
-  padding-left: 1.5rem;
-  color: #ff5252;
+  background: #f8d7da;
 }
 
-/* Style pour le bouton "Nous Rejoindre" */
-.join-btn {
-  background: linear-gradient(135deg, #4a7c59 0%, #5d9c6e 100%);
-  border: 1px solid #4a7c59;
-  font-weight: bold;
+/* Menu burger */
+.menu-burger-music {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  width: 40px;
+  height: 40px;
 }
 
-.join-btn:hover {
-  background: linear-gradient(135deg, #5d9c6e 0%, #6ebc7e 100%);
+.music-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
 }
 
-/* Style pour le bouton Contact */
-.contact-btn {
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.3);
+.music-icon.closed {
+  opacity: 1;
 }
 
-.contact-btn:hover {
-  background: rgba(255,255,255,0.25);
+.music-icon.open {
+  opacity: 0;
 }
 
-/* Séparateur dans la navigation mobile */
-.nav-divider {
-  width: 100%;
-  height: 1px;
-  background: rgba(255,255,255,0.2);
-  margin: 1rem 0;
+.menu-burger-music.active .music-icon.closed {
+  opacity: 0;
 }
 
-/* ===== RESPONSIVE ===== */
-
-/* Tablette */
-@media (max-width: 1024px) {
-  .sacred-header {
-    padding: 1rem 1.5rem;
-  }
-  
-  .sacred-navigation {
-    gap: 1rem;
-  }
-  
-  .sacred-navigation a {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.9rem;
-  }
+.menu-burger-music.active .music-icon.open {
+  opacity: 1;
 }
 
-/* Mobile */
+/* Overlay */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
   .sacred-header {
     padding: 1rem;
@@ -529,322 +300,162 @@
     display: block;
   }
   
-  .logo-container {
-    width: 50px;
-    height: 50px;
-  }
-  
-  .logo-fallback {
-    font-size: 1.5rem;
-  }
-  
-  .brand-text h1 {
-    font-size: clamp(1.5rem, 4vw, 1.8rem);
-  }
-  
-  .gothic-unicode {
-    font-size: 0.7rem;
-  }
-  
   .sacred-navigation {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 80%;
-    max-width: 300px;
     height: 100vh;
-    background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+    width: 280px;
+    background: linear-gradient(135deg, #1a472a 0%, #2e8b57 100%);
     flex-direction: column;
-    justify-content: flex-start;
-    padding-top: 100px;
-    gap: 0;
-    z-index: 1000;
+    padding: 2rem 1rem;
     transition: right 0.3s ease;
-    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    gap: 1rem;
   }
   
   .sacred-navigation.active {
     right: 0;
   }
   
-  .sacred-navigation a {
+  .nav-divider {
     width: 100%;
-    padding: 1.2rem 2rem;
-    border-radius: 0;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    text-align: left;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    transition: all 0.3s ease;
-    font-family: 'Times New Roman', serif;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 1rem 0;
   }
   
-  .sacred-navigation a:hover {
-    background: rgba(255,255,255,0.1);
-    padding-left: 2.5rem;
-  }
-  
-  .sacred-navigation a:hover span {
-    transform: scale(1.3);
-  }
-  
-  .menu-overlay {
-    display: block;
-  }
-  
-  .login-btn {
-    background: rgba(255,255,255,0.15);
-    margin-top: 1rem;
-    border: none;
-    border-top: 1px solid rgba(255,255,255,0.2);
-    border-bottom: 1px solid rgba(255,255,255,0.2);
-    font-family: 'Times New Roman', serif;
-  }
-  
-  .login-btn:hover {
-    background: rgba(255,255,255,0.25);
-  }
-  
-  /* Styles mobile pour les dropdowns */
-  .dropdown-menu {
-    position: static;
-    background: rgba(255, 255, 255, 0.05);
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    transform: none;
-    max-height: 0;
-    overflow: hidden;
-  }
-  
-  .dropdown-menu.active {
-    max-height: 300px;
-  }
-  
-  .dropdown-toggle {
-    justify-content: space-between;
-  }
-  
-  /* Styles mobile pour le menu utilisateur */
-  .user-menu .user-avatar-toggle,
-  .login-menu .login-icon-toggle {
-    width: 100%;
-    padding: 1.2rem 2rem;
-    border-radius: 0;
-    background: rgba(255, 255, 255, 0.05);
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    justify-content: flex-start;
-  }
-  
-  .user-avatar,
-  .login-icon {
-    width: 30px;
-    height: 30px;
-    font-size: 0.9rem;
-  }
-  
-  .user-menu .dropdown-toggle span,
-  .login-menu .dropdown-toggle span {
-    display: inline-block;
-    font-size: 1rem;
-  }
-  
-  .user-dropdown,
-  .login-dropdown {
-    position: static;
-    background: rgba(255, 255, 255, 0.02);
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    min-width: auto;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-  }
-  
-  .user-dropdown.active,
-  .login-dropdown.active {
-    max-height: 400px;
-  }
-  
-  .user-info {
-    background: rgba(255, 255, 255, 0.03);
-    margin: 0.5rem 1rem;
-    border-radius: 5px;
-    padding: 0.8rem 1rem;
-  }
-  
-  .user-dropdown a,
-  .login-dropdown a,
-  .logout-btn {
-    padding: 1rem 2rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  }
-  
-  .user-dropdown a:hover,
-  .login-dropdown a:hover,
-  .logout-btn:hover {
-    padding-left: 2.5rem;
-    background: rgba(255, 255, 255, 0.08);
-  }
-  
-  .join-btn,
-  .contact-btn {
-    background: rgba(255,255,255,0.1);
-    border: none;
-    border-top: 1px solid rgba(255,255,255,0.2);
-    border-radius: 0;
-    margin-top: 0.5rem;
-  }
-}
-
-/* Petit mobile */
-@media (max-width: 480px) {
-  .sacred-header {
-    padding: 0.8rem;
-  }
-  
-  .logo-container {
-    width: 45px;
-    height: 45px;
-  }
-  
-  .logo-fallback {
-    font-size: 1.3rem;
-  }
-  
-  .brand-text h1 {
-    font-size: 1.4rem;
-  }
-  
-  .gothic-unicode {
-    font-size: 0.65rem;
-  }
-  
-  .menu-burger-music {
-    width: 45px;
-    height: 45px;
-    font-size: 1.5rem;
-  }
-  
-  .sacred-navigation {
-    width: 85%;
-    padding-top: 90px;
-  }
-  
-  .sacred-navigation a {
-    padding: 1.2rem 1.5rem;
-    font-size: 1rem;
-  }
-  
-  .sacred-navigation a:hover {
-    padding-left: 2rem;
-  }
-  
-  .user-menu .user-avatar-toggle,
-  .login-menu .login-icon-toggle {
-    padding: 1rem 1.5rem;
-  }
-  
-  .user-dropdown a,
-  .login-dropdown a,
-  .logout-btn {
-    padding: 0.8rem 1.5rem;
-  }
-  
-  .user-dropdown a:hover,
-  .login-dropdown a:hover,
-  .logout-btn:hover {
-    padding-left: 2rem;
-  }
-  
-  .user-avatar,
-  .login-icon {
+  .login-icon-container {
     width: 28px;
     height: 28px;
-    font-size: 0.8rem;
+  }
+  
+  .login-icon-fallback {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
   }
 }
-
-/* Animation d'apparition des liens */
-@keyframes musicalSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(30px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
+/* Styles pour la navigation mobile */
+.sacred-navigation.mobile:not(.active) .nav-dropdown:not(.user-menu):not(.login-menu) {
+  display: none;
 }
 
-.sacred-navigation.active a {
-  animation: musicalSlideIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+.sacred-navigation.mobile.active {
+  display: flex;
+  flex-direction: column;
 }
 
-.sacred-navigation.active a:nth-child(1) { animation-delay: 0.1s; }
-.sacred-navigation.active a:nth-child(2) { animation-delay: 0.15s; }
-.sacred-navigation.active a:nth-child(3) { animation-delay: 0.2s; }
-.sacred-navigation.active a:nth-child(4) { animation-delay: 0.25s; }
-.sacred-navigation.active a:nth-child(5) { animation-delay: 0.3s; }
+.mobile-nav-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
 
-/* Animation pour le dropdown utilisateur */
-@keyframes userDropdownFade {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.95);
+.mobile-nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-nav-section h4 {
+  margin: 0 0 0.5rem 0;
+  color: white;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.mobile-nav-content a {
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Assurer que l'icône de connexion est toujours visible */
+.login-menu,
+.user-menu {
+  z-index: 1003; /* Plus élevé que le menu mobile */
+}
+
+/* Sur mobile, l'icône de connexion reste en haut à droite */
+@media (max-width: 768px) {
+  .sacred-navigation:not(.active) {
+    display: flex !important;
+    position: static;
+    width: auto;
+    height: auto;
+    background: transparent;
+    padding: 0;
+    flex-direction: row;
+    justify-content: flex-end;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
-.user-dropdown.active,
-.login-dropdown.active {
-  animation: userDropdownFade 0.3s ease-out;
-}
-
-/* Masquer les icônes sur desktop */
-@media (min-width: 769px) {
-  .sacred-navigation a span {
+  .sacred-navigation:not(.active) .mobile-nav-content {
     display: none;
   }
-  
-  .nav-divider {
+
+  .sacred-navigation:not(.active) .nav-dropdown.user-menu,
+  .sacred-navigation:not(.active) .nav-dropdown.login-menu {
+    display: block;
+  }
+
+  /* Cacher la flèche du dropdown sur mobile */
+  .dropdown-arrow {
     display: none;
   }
-  
-  .user-menu,
-  .login-menu {
-    margin-left: auto;
+
+  /* Ajustement de l'icône de connexion sur mobile */
+  .login-icon-container {
+    width: 36px;
+    height: 36px;
   }
-  
-  .user-menu .dropdown-toggle span:not(.dropdown-arrow),
-  .login-menu .dropdown-toggle span:not(.dropdown-arrow) {
-    display: none;
-  }
-  
-  .user-dropdown a span,
-  .login-dropdown a span,
-  .logout-btn span {
-    display: inline-block;
+
+  .login-icon-image,
+  .login-icon-fallback {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
   }
 }
 
-/* Adaptation pour l'ordre des éléments dans la navigation */
-@media (min-width: 769px) {
-  .join-btn {
-    order: 1;
+/* Amélioration du menu burger */
+.menu-burger-music {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .menu-burger-music {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  
-  .contact-btn {
-    order: 2;
+
+  .sacred-navigation.mobile {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 280px;
+    background: linear-gradient(135deg, #1a472a 0%, #2e8b57 100%);
+    flex-direction: column;
+    padding: 5rem 1rem 2rem;
+    transition: right 0.3s ease;
+    gap: 1rem;
+    z-index: 999;
+    overflow-y: auto;
   }
-  
-  .login-btn {
-    order: 3;
+
+  .sacred-navigation.mobile.active {
+    right: 0;
+  }
+
+  /* Assurer que l'icône de connexion reste visible dans le menu mobile */
+  .sacred-navigation.mobile.active .login-menu,
+  .sacred-navigation.mobile.active .user-menu {
+    position: static;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
   }
 }

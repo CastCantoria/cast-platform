@@ -1,4 +1,3 @@
-// backend/src/middleware/auth.js
 import jwt from 'jsonwebtoken';
 import prisma from '../lib/prisma.js';
 
@@ -56,4 +55,28 @@ export const auth = async (req, res, next) => {
     
     res.status(500).json({ error: 'Erreur d\'authentification' });
   }
+};
+
+export const requireRole = (roles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({ error: 'Authentification requise' });
+    }
+
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({ 
+        error: 'Accès refusé',
+        required: roles,
+        current: req.user.role
+      });
+    }
+
+    next();
+  };
+};
+
+export const ROLES = {
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  ADMIN: 'ADMIN',
+  MEMBER: 'MEMBER'
 };
