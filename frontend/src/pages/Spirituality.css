@@ -1,0 +1,504 @@
+﻿/* frontend/src/pages/Spirituality.css */
+.spirituality-page {
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.spirituality-hero {
+  background: linear-gradient(135deg, rgba(44, 85, 48, 0.9) 0%, rgba(74, 124, 89, 0.85) 100%),
+              url('/images/inspiration/inspiration1.jpg') center/cover;
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.spirituality-hero .hero-content h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin: 0 0 1rem 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  opacity: 0.95;
+  margin-bottom: 2rem;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: #e8f5e8;
+  margin: 2rem auto;
+  border-radius: 1px;
+}
+
+.spirituality-hero blockquote {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-style: italic;
+  margin: 2rem auto 0;
+  max-width: 600px;
+  padding: 1.5rem;
+  border-left: 3px solid #e8f5e8;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+/* Spiritual Introduction */
+.spiritual-intro {
+  padding: 5rem 0;
+  background: #f8f9fa;
+}
+
+.intro-content h2 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+}
+
+.intro-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  color: #555;
+}
+
+.intro-text strong {
+  color: #2c5530;
+}
+
+.spiritual-pillar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border-left: 4px solid #4a7c59;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.pillar-icon {
+  font-size: 4rem;
+  background: #2c5530;
+  color: white;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pillar-text h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.pillar-text p {
+  color: #666;
+  line-height: 1.7;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Members Testimonies */
+.members-testimonies {
+  padding: 5rem 0;
+  background: white;
+}
+
+.testimonies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+}
+
+.testimony-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid #e8f5e8;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimony-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.testimony-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.member-avatar {
+  font-size: 2.5rem;
+  background: #2c5530;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.member-info h4 {
+  color: #2c5530;
+  margin: 0 0 0.3rem 0;
+  font-family: 'Times New Roman', serif;
+}
+
+.member-years {
+  color: #4a7c59;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.testimony-content p {
+  color: #555;
+  line-height: 1.7;
+  font-style: italic;
+  margin: 0 0 1.5rem 0;
+  position: relative;
+}
+
+.testimony-content p::before {
+  content: '"';
+  font-size: 3rem;
+  color: #e8f5e8;
+  position: absolute;
+  top: -1rem;
+  left: -0.5rem;
+  font-family: serif;
+}
+
+.testimony-verse {
+  border-top: 1px solid #e8f5e8;
+  padding-top: 1rem;
+  text-align: center;
+}
+
+.verse-text {
+  color: #4a7c59;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Meditations Section */
+.meditations-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #1e3a28 0%, #2c5530 100%);
+  color: white;
+}
+
+.meditations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+}
+
+.meditation-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 2.5rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.meditation-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.08);
+}
+
+.meditation-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.meditation-card h3 {
+  font-family: 'Times New Roman', serif;
+  color: #e8f5e8;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+}
+
+.meditation-content p {
+  color: #e8f5e8;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.meditation-quote {
+  border-left: 3px solid #4a7c59;
+  padding-left: 1.5rem;
+  margin: 1.5rem 0 0 0;
+}
+
+.meditation-quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #4a7c59;
+  font-style: normal;
+}
+
+/* Prayers Section */
+.prayers-section {
+  padding: 5rem 0;
+  background: #f8f9fa;
+}
+
+.prayers-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+.prayer-column h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.prayer-item {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  border-left: 3px solid #4a7c59;
+}
+
+.prayer-item h4 {
+  color: #2c5530;
+  margin-bottom: 1rem;
+  font-family: 'Times New Roman', serif;
+}
+
+.prayer-text {
+  color: #555;
+  line-height: 1.7;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Prayer Wall */
+.prayer-wall {
+  padding: 5rem 0;
+  background: white;
+}
+
+.prayer-wall-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.prayer-intro {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+.prayer-form {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 3rem;
+  border: 2px solid #e8f5e8;
+}
+
+.prayer-textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #e8f5e8;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+  margin-bottom: 1rem;
+}
+
+.prayer-submit {
+  background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.prayer-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 85, 48, 0.3);
+}
+
+.prayers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.prayer-item-wall {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid #4a7c59;
+}
+
+.prayer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e8f5e8;
+}
+
+.prayer-author {
+  font-weight: bold;
+  color: #2c5530;
+}
+
+.prayer-date {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.prayer-content {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.prayer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pray-action {
+  background: #2c5530;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.pray-action:hover {
+  background: #4a7c59;
+}
+
+.prayer-count {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Final Quote */
+.spirituality-quote {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #1e3a28 0%, #2c5530 100%);
+  text-align: center;
+}
+
+.spirituality-quote blockquote {
+  font-size: 1.4rem;
+  font-style: italic;
+  color: #e8f5e8;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-left: 4px solid #4a7c59;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .spirituality-hero {
+    padding: 4rem 1rem;
+  }
+  
+  .spiritual-intro,
+  .members-testimonies,
+  .meditations-section,
+  .prayers-section,
+  .prayer-wall {
+    padding: 3rem 0;
+  }
+  
+  .spiritual-pillar {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+  
+  .testimonies-grid,
+  .meditations-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .prayers-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .prayer-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  
+  .prayer-actions {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimony-card,
+  .meditation-card,
+  .prayer-item,
+  .prayer-item-wall {
+    padding: 1.5rem;
+  }
+  
+  .prayer-form {
+    padding: 1.5rem;
+  }
+  
+  .pillar-icon {
+    width: 80px;
+    height: 80px;
+    font-size: 3rem;
+  }
+}

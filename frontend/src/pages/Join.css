@@ -1,0 +1,430 @@
+﻿/* frontend/src/pages/Join.css */
+.join-page {
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.join-hero {
+  background: linear-gradient(135deg, rgba(44, 85, 48, 0.9) 0%, rgba(74, 124, 89, 0.85) 100%),
+              url('/images/hero/inspiration3.jpg') center/cover;
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.join-hero .hero-content h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin: 0 0 1rem 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  opacity: 0.95;
+  margin-bottom: 2rem;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: #e8f5e8;
+  margin: 2rem auto;
+  border-radius: 1px;
+}
+
+.join-hero blockquote {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-style: italic;
+  margin: 2rem auto 0;
+  max-width: 600px;
+  padding: 1.5rem;
+  border-left: 3px solid #e8f5e8;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+/* Adhesion Process */
+.adhesion-process {
+  padding: 5rem 0;
+  background: #f8f9fa;
+}
+
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.process-step {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border-left: 4px solid #4a7c59;
+}
+
+.step-number {
+  background: #2c5530;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.step-content h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin: 0 0 1rem 0;
+  font-size: 1.4rem;
+}
+
+.step-content p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.step-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #4a7c59;
+  font-weight: bold;
+}
+
+.step-details {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.step-details li {
+  padding: 0.5rem 0;
+  color: #666;
+  border-bottom: 1px solid #e8f5e8;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.step-details li:last-child {
+  border-bottom: none;
+}
+
+.step-details li::before {
+  content: '✓';
+  color: #4a7c59;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* Profiles Section */
+.profiles-section {
+  padding: 5rem 0;
+  background: white;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.profile-card {
+  background: #f8f9fa;
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid #e8f5e8;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+}
+
+.profile-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-card h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.profile-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  text-align: left;
+}
+
+.profile-card li {
+  padding: 0.5rem 0;
+  color: #666;
+  border-bottom: 1px solid #e8f5e8;
+}
+
+.profile-card li:last-child {
+  border-bottom: none;
+}
+
+.profile-card strong {
+  color: #2c5530;
+}
+
+.profile-note {
+  color: #4a7c59;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Commitments Section */
+.commitments-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #1e3a28 0%, #2c5530 100%);
+  color: white;
+}
+
+.commitments-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.commitments-text h2 {
+  font-family: 'Times New Roman', serif;
+  color: #e8f5e8;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.commitment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.commitment-item {
+  background: rgba(255,255,255,0.05);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.commitment-item h4 {
+  color: #e8f5e8;
+  margin: 0 0 0.8rem 0;
+  font-family: 'Times New Roman', serif;
+}
+
+.commitment-item p {
+  color: #e8f5e8;
+  opacity: 0.9;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.requirements-card {
+  background: rgba(255,255,255,0.05);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.requirements-card h3 {
+  font-family: 'Times New Roman', serif;
+  color: #e8f5e8;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.requirements-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.requirements-list li {
+  padding: 0.8rem 0;
+  color: #e8f5e8;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.9rem;
+}
+
+.requirements-list li:last-child {
+  border-bottom: none;
+}
+
+/* CTA Section */
+.join-cta {
+  padding: 5rem 0;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+}
+
+.cta-content p {
+  color: #666;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  border: 2px solid transparent;
+}
+
+.cta-btn.primary {
+  background: #2c5530;
+  color: white;
+}
+
+.cta-btn.primary:hover {
+  background: #4a7c59;
+  transform: translateY(-2px);
+}
+
+.cta-btn.secondary {
+  background: #4a7c59;
+  color: white;
+}
+
+.cta-btn.secondary:hover {
+  background: #5d9c6e;
+  transform: translateY(-2px);
+}
+
+.cta-btn.outline {
+  background: white;
+  color: #2c5530;
+  border-color: #2c5530;
+}
+
+.cta-btn.outline:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+}
+
+.cta-info {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  border: 1px solid #e8f5e8;
+}
+
+.cta-info p {
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cta-info strong {
+  color: #2c5530;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .join-hero {
+    padding: 4rem 1rem;
+  }
+  
+  .adhesion-process,
+  .profiles-section,
+  .commitments-section,
+  .join-cta {
+    padding: 3rem 0;
+  }
+  
+  .process-step {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+  
+  .profiles-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .commitments-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cta-btn {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .process-step,
+  .profile-card,
+  .commitment-item,
+  .requirements-card {
+    padding: 1.5rem;
+  }
+  
+  .cta-info {
+    padding: 1.5rem;
+  }
+}

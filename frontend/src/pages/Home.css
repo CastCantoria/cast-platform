@@ -1,0 +1,342 @@
+﻿/* frontend/src/pages/Home.css */
+.home-page {
+  min-height: 100vh;
+}
+
+/* Container général cohérent avec les autres pages */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Hero Section - Style unique conservé */
+.hero-section {
+  background: linear-gradient(135deg, rgba(44, 85, 48, 0.9) 0%, rgba(74, 124, 89, 0.8) 100%),
+              url('/images/hero/photo-choeur.jpeg') center/cover;
+  color: white;
+  padding: 6rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  margin: 0;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+  letter-spacing: 3px;
+}
+
+.hero-subtitle {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  margin: 1rem 0;
+  opacity: 0.95;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+}
+
+.hero-tagline {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-style: italic;
+  margin: 1.5rem 0;
+  opacity: 0.9;
+}
+
+.hero-divider {
+  width: 100px;
+  height: 3px;
+  background: #e8f5e8;
+  margin: 2rem auto;
+  border-radius: 2px;
+}
+
+.hero-quote {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-style: italic;
+  margin: 2rem 0 0 0;
+  padding: 1.5rem;
+  border-left: 4px solid #e8f5e8;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Sections harmonisées avec les autres pages */
+.section {
+  padding: 5rem 0;
+}
+
+.section-title {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #2c5530;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  color: #555;
+}
+
+/* Introduction Section */
+.intro-section {
+  background: #f8f9fa;
+}
+
+/* Mission Grid */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.mission-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e8f5e8;
+}
+
+.mission-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.mission-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.mission-card h3 {
+  color: #2c5530;
+  margin-bottom: 1rem;
+  font-family: 'Times New Roman', serif;
+}
+
+.mission-card p {
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* In Memoriam Section */
+.memoriam-section {
+  background: linear-gradient(135deg, #1e3a28 0%, #2c5530 100%);
+  color: white;
+}
+
+.memoriam-section .section-title {
+  color: #e8f5e8;
+}
+
+.memoriam-text {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.memoriam-text p {
+  margin-bottom: 1.5rem;
+}
+
+.tribute-quote {
+  font-style: italic;
+  font-size: 1.2rem;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  border-left: 4px solid #4a7c59;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  color: #e8f5e8;
+}
+
+/* Quick Contact */
+.quick-contact {
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.contact-info h3 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: #2c5530;
+  margin-bottom: 2rem;
+}
+
+.contact-details {
+  margin-bottom: 2rem;
+}
+
+.contact-details p {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  color: #555;
+}
+
+/* Boutons cohérents avec Auth.css */
+.cta-button {
+  display: inline-block;
+  background: linear-gradient(135deg, #4a7c59 0%, #5d9c6e 100%);
+  color: white;
+  padding: 14px 32px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.cta-button:hover {
+  background: linear-gradient(135deg, #5d9c6e 0%, #6ebc7e 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 124, 89, 0.3);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* Événements à venir */
+.upcoming-events {
+  background: white;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.event-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e8f5e8;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.event-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.event-content {
+  padding: 1.5rem;
+}
+
+.event-date {
+  color: #4a7c59;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.event-title {
+  font-family: 'Times New Roman', serif;
+  font-size: 1.3rem;
+  color: #2c5530;
+  margin-bottom: 0.5rem;
+}
+
+.event-location {
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.event-description {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* États de chargement et erreurs */
+.loading-events,
+.no-events,
+.error-events {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+}
+
+.error-events {
+  color: #c33;
+  background: #fee;
+  border-radius: 8px;
+  border: 1px solid #fcc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 4rem 1rem;
+  }
+  
+  .section {
+    padding: 3rem 0;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .mission-grid,
+  .events-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .mission-card,
+  .event-card {
+    padding: 1.5rem;
+  }
+  
+  .cta-button {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .mission-card,
+  .event-card {
+    padding: 1rem;
+  }
+  
+  .event-image {
+    height: 150px;
+  }
+}

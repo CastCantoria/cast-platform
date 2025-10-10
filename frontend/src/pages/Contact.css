@@ -1,0 +1,476 @@
+﻿/* frontend/src/pages/Contact.css */
+.contact-page {
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.contact-hero {
+  background: linear-gradient(135deg, rgba(44, 85, 48, 0.9) 0%, rgba(74, 124, 89, 0.85) 100%),
+              url('/images/hero/photo-choeur.jpeg') center/cover;
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.contact-hero .hero-content h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin: 0 0 1rem 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  opacity: 0.95;
+  margin-bottom: 2rem;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: #e8f5e8;
+  margin: 2rem auto;
+  border-radius: 1px;
+}
+
+.contact-hero blockquote {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-style: italic;
+  margin: 2rem auto 0;
+  max-width: 600px;
+  padding: 1.5rem;
+  border-left: 3px solid #e8f5e8;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+/* Contact Info Section */
+.contact-info-section {
+  padding: 5rem 0;
+  background: #f8f9fa;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.contact-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border: 2px solid #e8f5e8;
+  transition: transform 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+}
+
+.contact-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-card h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.contact-item strong {
+  color: #2c5530;
+  font-size: 0.9rem;
+}
+
+.contact-item span {
+  color: #666;
+  font-size: 1rem;
+}
+
+/* Specialized Emails */
+.specialized-emails {
+  padding: 5rem 0;
+  background: white;
+}
+
+.emails-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.email-category {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid #4a7c59;
+}
+
+.email-category h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.email-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e8f5e8;
+}
+
+.email-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.email-item strong {
+  color: #2c5530;
+  font-size: 0.9rem;
+}
+
+.email-item span {
+  color: #4a7c59;
+  font-family: monospace;
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+/* Contact Form */
+.contact-form-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #1e3a28 0%, #2c5530 100%);
+  color: white;
+}
+
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.05);
+  padding: 3rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.form-header h2 {
+  font-family: 'Times New Roman', serif;
+  color: #e8f5e8;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.form-header p {
+  color: #e8f5e8;
+  opacity: 0.9;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  color: #e8f5e8;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 1rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4a7c59;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #4a7c59 0%, #5d9c6e 100%);
+  color: white;
+  border: none;
+  padding: 1.2rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 124, 89, 0.4);
+}
+
+/* Membership Section */
+.membership-section {
+  padding: 5rem 0;
+  background: #f8f9fa;
+}
+
+.membership-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.membership-info h2 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+}
+
+.membership-info p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+.membership-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.step {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.step-number {
+  background: #2c5530;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.step-content h4 {
+  color: #2c5530;
+  margin: 0 0 0.5rem 0;
+  font-family: 'Times New Roman', serif;
+}
+
+.step-content p {
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.membership-cta {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border: 2px solid #e8f5e8;
+  text-align: center;
+}
+
+.membership-cta h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1rem;
+}
+
+.membership-cta p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cta-button {
+  display: block;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.cta-button.primary {
+  background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+  color: white;
+}
+
+.cta-button.secondary {
+  background: white;
+  color: #2c5530;
+  border: 2px solid #2c5530;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 85, 48, 0.3);
+}
+
+/* Practical Info */
+.practical-info {
+  padding: 4rem 0;
+  background: white;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.info-card {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid #4a7c59;
+}
+
+.info-card h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-card li {
+  padding: 0.5rem 0;
+  color: #666;
+  border-bottom: 1px solid #e8f5e8;
+}
+
+.info-card li:last-child {
+  border-bottom: none;
+}
+
+.info-card strong {
+  color: #2c5530;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-hero {
+    padding: 4rem 1rem;
+  }
+  
+  .contact-info-section,
+  .specialized-emails,
+  .contact-form-section,
+  .membership-section,
+  .practical-info {
+    padding: 3rem 0;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-container {
+    padding: 2rem;
+  }
+  
+  .membership-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .emails-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-card,
+  .email-category,
+  .membership-cta,
+  .info-card {
+    padding: 1.5rem;
+  }
+  
+  .step {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+}

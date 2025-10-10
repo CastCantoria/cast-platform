@@ -1,0 +1,17 @@
+{
+  "name": "cast-cantoria-fullstack",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd backend && npm install express cors dotenv bcryptjs jsonwebtoken joi multer cloudinary @prisma/client nodemon prisma --save-dev",
+    "install:frontend": "cd frontend && npm install",
+    "setup": "cd backend && npx prisma generate && npm run db:seed",
+    "fix:all": "npm run install:all && npm run setup"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

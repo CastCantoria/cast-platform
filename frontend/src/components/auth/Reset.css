@@ -1,0 +1,50 @@
+﻿/* RESET URGENT POUR FORMULAIRES */
+.form-reset-urgent input,
+.form-reset-urgent select,
+.form-reset-urgent textarea {
+  /* Réinitialisation complète */
+  all: unset;
+  
+  /* Styles de base */
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0 !important;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  line-height: 1.5;
+  
+  /* COULEURS FORCÉES */
+  color: #000000 !important;
+  background-color: #ffffff !important;
+  -webkit-text-fill-color: #000000 !important;
+  
+  /* États */
+  transition: border-color 0.3s ease;
+}
+
+/* Focus visible */
+.form-reset-urgent input:focus,
+.form-reset-urgent select:focus,
+.form-reset-urgent textarea:focus {
+  border-color: #4a7c59 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1) !important;
+}
+
+/* Placeholder */
+.form-reset-urgent input::placeholder,
+.form-reset-urgent textarea::placeholder {
+  color: #999999 !important;
+  opacity: 1 !important;
+}
+
+/* Désactivé */
+.form-reset-urgent input:disabled,
+.form-reset-urgent select:disabled,
+.form-reset-urgent textarea:disabled {
+  background-color: #f5f5f5 !important;
+  color: #666666 !important;
+  cursor: not-allowed;
+}

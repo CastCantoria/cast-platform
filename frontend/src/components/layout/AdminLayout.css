@@ -1,0 +1,15 @@
+﻿.admin-layout {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+.admin-main {
+  padding-top: 70px; /* Hauteur du header */
+  min-height: calc(100vh - 70px);
+}
+
+.admin-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}

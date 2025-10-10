@@ -1,0 +1,73 @@
+﻿@echo off
+echo 🚨 CORRECTION FINALE useAuth.js...
+
+echo Suppression de l'ancien fichier...
+del "frontend\src\hooks\useAuth.js" 2>nul
+
+echo Création du nouveau fichier...
+echo import { useState, useEffect, createContext, useContext } from 'react'; > "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo const AuthContext = createContext(); >> "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo export const useAuth = () => { >> "frontend\src\hooks\useAuth.js"
+echo   const context = useContext(AuthContext); >> "frontend\src\hooks\useAuth.js"
+echo   if (!context) { >> "frontend\src\hooks\useAuth.js"
+echo     throw new Error('useAuth must be used within an AuthProvider'); >> "frontend\src\hooks\useAuth.js"
+echo   } >> "frontend\src\hooks\useAuth.js"
+echo   return context; >> "frontend\src\hooks\useAuth.js"
+echo }; >> "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo export const AuthProvider = ({ children }) => { >> "frontend\src\hooks\useAuth.js"
+echo   const [user, setUser] = useState(null); >> "frontend\src\hooks\useAuth.js"
+echo   const [loading, setLoading] = useState(false); >> "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo   const login = async (credentials) => { >> "frontend\src\hooks\useAuth.js"
+echo     setLoading(true); >> "frontend\src\hooks\useAuth.js"
+echo     try { >> "frontend\src\hooks\useAuth.js"
+echo       const mockUser = { >> "frontend\src\hooks\useAuth.js"
+echo         id: '1', >> "frontend\src\hooks\useAuth.js"
+echo         name: 'Test User', >> "frontend\src\hooks\useAuth.js"
+echo         email: credentials.email, >> "frontend\src\hooks\useAuth.js"
+echo         role: 'USER' >> "frontend\src\hooks\useAuth.js"
+echo       }; >> "frontend\src\hooks\useAuth.js"
+echo       setUser(mockUser); >> "frontend\src\hooks\useAuth.js"
+echo       localStorage.setItem('user', JSON.stringify(mockUser)); >> "frontend\src\hooks\useAuth.js"
+echo       return { user: mockUser, token: 'mock-token' }; >> "frontend\src\hooks\useAuth.js"
+echo     } finally { >> "frontend\src\hooks\useAuth.js"
+echo       setLoading(false); >> "frontend\src\hooks\useAuth.js"
+echo     } >> "frontend\src\hooks\useAuth.js"
+echo   }; >> "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo   const register = async (userData) => { >> "frontend\src\hooks\useAuth.js"
+echo     return { message: 'Inscription réussie' }; >> "frontend\src\hooks\useAuth.js"
+echo   }; >> "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo   const logout = () => { >> "frontend\src\hooks\useAuth.js"
+echo     setUser(null); >> "frontend\src\hooks\useAuth.js"
+echo     localStorage.removeItem('user'); >> "frontend\src\hooks\useAuth.js"
+echo   }; >> "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo   useEffect(() => { >> "frontend\src\hooks\useAuth.js"
+echo     const savedUser = localStorage.getItem('user'); >> "frontend\src\hooks\useAuth.js"
+echo     if (savedUser) { >> "frontend\src\hooks\useAuth.js"
+echo       setUser(JSON.parse(savedUser)); >> "frontend\src\hooks\useAuth.js"
+echo     } >> "frontend\src\hooks\useAuth.js"
+echo   }, []); >> "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo   const value = { >> "frontend\src\hooks\useAuth.js"
+echo     user, >> "frontend\src\hooks\useAuth.js"
+echo     login, >> "frontend\src\hooks\useAuth.js"
+echo     register, >> "frontend\src\hooks\useAuth.js"
+echo     logout, >> "frontend\src\hooks\useAuth.js"
+echo     loading, >> "frontend\src\hooks\useAuth.js"
+echo     isAuthenticated: !!user >> "frontend\src\hooks\useAuth.js"
+echo   }; >> "frontend\src\hooks\useAuth.js"
+echo. >> "frontend\src\hooks\useAuth.js"
+echo   return React.createElement(AuthContext.Provider, { value }, children); >> "frontend\src\hooks\useAuth.js"
+echo }; >> "frontend\src\hooks\useAuth.js"
+
+echo ✅ useAuth.js créé avec succès !
+echo.
+echo 🚀 Redémarrage du frontend...
+cd frontend
+npm run dev

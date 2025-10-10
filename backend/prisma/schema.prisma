@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      UserRole @default(MEMBER)
+  avatarUrl String?  @default("/images/avatar-default.jpg")
+
+  // Relations
+  member        Member?
+  events        Event[]
+  posts         Post[]
+  pages         Page[]
+  uploadedMedia Media[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Member {
+  id            String   @id @default(cuid())
+  firstName     String
+  lastName      String
+  phone         String?
+  address       String?
+  voiceType     VoiceType?
+  choraleRole   ChoraleRole @default(CHORISTE)
+  joinDate      DateTime @default(now())
+  favoriteVerse String?
+  testimony     String?
+  isActive      Boolean  @default(true)
+
+  // Relation avec User
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("members")
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  date        DateTime
+  location    String?
+  imageUrl    String?
+
+  // Relation avec User (auteur)
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("events")
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  excerpt     String?
+  slug        String   @unique
+  imageUrl    String?
+  isPublished Boolean  @default(false)
+  
+  // Relation avec User
+  author   User   @relation(fields: [authorId], references: [id])
+  authorId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("posts")
+}
+
+model Page {
+  id              String   @id @default(cuid())
+  title           String
+  content         String
+  slug            String   @unique
+  metaTitle       String?
+  metaDescription String?
+  isPublished     Boolean  @default(true)
+  
+  // Relation avec User
+  author   User   @relation(fields: [authorId], references: [id])
+  authorId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("pages")
+}
+
+model Media {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  url          String
+  thumbnailUrl String?
+  
+  // Relation avec User
+  uploadedBy   User   @relation(fields: [uploadedById], references: [id])
+  uploadedById String
+
+  createdAt DateTime @default(now())
+
+  @@map("media")
+}
+
+// --- ENUMS POUR LES RÔLES ---
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  MODERATOR
+  MEMBER
+}
+
+enum ChoraleRole {
+  DIRECTEUR
+  CHEF_DE_CHOEUR
+  CHEF_DE_PUPITRE
+  CHORISTE
+  MUSICIEN
+  BENEVOLE
+}
+
+enum VoiceType {
+  SOPRANO
+  ALTO
+  TENOR
+  BASSE
+}

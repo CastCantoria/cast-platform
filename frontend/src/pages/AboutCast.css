@@ -1,0 +1,396 @@
+﻿/* frontend/src/pages/AboutCast.css */
+.about-page {
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.about-hero {
+  background: linear-gradient(135deg, rgba(44, 85, 48, 0.9) 0%, rgba(74, 124, 89, 0.85) 100%),
+              url('/images/hero/inspiration1.jpg') center/cover;
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.about-hero .hero-content h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin: 0 0 1rem 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  opacity: 0.95;
+  margin-bottom: 2rem;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: #e8f5e8;
+  margin: 2rem auto;
+  border-radius: 1px;
+}
+
+.about-hero blockquote {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-style: italic;
+  margin: 2rem auto 0;
+  max-width: 600px;
+  padding: 1.5rem;
+  border-left: 3px solid #e8f5e8;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  color: #2c5530;
+  margin-bottom: 1rem;
+}
+
+.section-header p {
+  font-size: 1.2rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* History Section */
+.history-section {
+  padding: 5rem 0;
+  background: #f8f9fa;
+}
+
+.history-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.history-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+}
+
+.history-text p {
+  margin-bottom: 1.5rem;
+}
+
+.history-text strong {
+  color: #2c5530;
+}
+
+.history-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border: 2px solid #e8f5e8;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #2c5530;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Team Section */
+.team-section {
+  padding: 5rem 0;
+  background: white;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+}
+
+.team-member {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 4px solid #4a7c59;
+}
+
+.team-member:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.member-avatar {
+  font-size: 3rem;
+  background: #2c5530;
+  color: white;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.member-info h3 {
+  color: #2c5530;
+  margin-bottom: 0.5rem;
+  font-family: 'Times New Roman', serif;
+}
+
+.member-role {
+  color: #4a7c59;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.member-desc {
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Vision Section */
+.vision-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #1e3a28 0%, #2c5530 100%);
+  color: white;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+.vision-card {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: transform 0.3s ease;
+}
+
+.vision-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.08);
+}
+
+.vision-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.vision-card h3 {
+  font-family: 'Times New Roman', serif;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #e8f5e8;
+}
+
+.vision-card p {
+  line-height: 1.7;
+  color: #e8f5e8;
+  margin: 0;
+}
+
+.vision-card strong {
+  color: white;
+}
+
+/* Cantoria Section */
+.cantoria-section {
+  padding: 5rem 0;
+  background: #f8f9fa;
+}
+
+.cantoria-content h2 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  color: #2c5530;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.cantoria-text {
+  max-width: 800px;
+  margin: 0 auto 4rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  text-align: center;
+}
+
+.cantoria-text p {
+  margin-bottom: 1.5rem;
+}
+
+.sacred-places {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.sacred-places h4 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.places-list {
+  list-style: none;
+  padding: 0;
+}
+
+.places-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e8f5e8;
+  color: #555;
+  line-height: 1.6;
+}
+
+.places-list li:last-child {
+  border-bottom: none;
+}
+
+/* Contact Section */
+.about-contact {
+  padding: 4rem 0;
+  background: white;
+  text-align: center;
+}
+
+.contact-cta h3 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+}
+
+.contact-cta p {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+
+.contact-info {
+  margin-bottom: 2rem;
+}
+
+.contact-info p {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  color: #555;
+}
+
+.cta-button {
+  display: inline-block;
+  background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+  color: white;
+  padding: 1rem 2.5rem;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 85, 48, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 4rem 1rem;
+  }
+  
+  .history-section,
+  .team-section,
+  .vision-section,
+  .cantoria-section,
+  .about-contact {
+    padding: 3rem 0;
+  }
+  
+  .history-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .team-member {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .vision-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .sacred-places {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 1.5rem;
+  }
+  
+  .team-member {
+    padding: 1.5rem;
+  }
+  
+  .vision-card {
+    padding: 2rem 1rem;
+  }
+}

@@ -1,0 +1,508 @@
+﻿/* frontend/src/pages/Repertoire.css */
+.repertoire-page {
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.repertoire-hero {
+  background: linear-gradient(135deg, rgba(44, 85, 48, 0.9) 0%, rgba(74, 124, 89, 0.85) 100%),
+              url('/images/inspiration/inspiration3.jpg') center/cover;
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.repertoire-hero .hero-content h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin: 0 0 1rem 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  opacity: 0.95;
+  margin-bottom: 2rem;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: #e8f5e8;
+  margin: 2rem auto;
+  border-radius: 1px;
+}
+
+.repertoire-hero blockquote {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-style: italic;
+  margin: 2rem auto 0;
+  max-width: 600px;
+  padding: 1.5rem;
+  border-left: 3px solid #e8f5e8;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+/* Navigation Tabs */
+.repertoire-nav {
+  background: #f8f9fa;
+  padding: 2rem 0;
+  border-bottom: 1px solid #e8f5e8;
+}
+
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  background: white;
+  border: 2px solid #e8f5e8;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Times New Roman', serif;
+  font-size: 1.1rem;
+  color: #2c5530;
+}
+
+.nav-tab.active,
+.nav-tab:hover {
+  background: #2c5530;
+  color: white;
+  border-color: #2c5530;
+}
+
+/* Works Section */
+.works-section {
+  padding: 5rem 0;
+  background: white;
+}
+
+.composers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.composer-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 2rem;
+  border-left: 4px solid #4a7c59;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.composer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.composer-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.composer-avatar {
+  font-size: 3rem;
+  background: #2c5530;
+  color: white;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.composer-info h3 {
+  color: #2c5530;
+  margin: 0 0 0.5rem 0;
+  font-family: 'Times New Roman', serif;
+  font-size: 1.4rem;
+}
+
+.composer-era {
+  color: #4a7c59;
+  font-style: italic;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.works-list h4 {
+  color: #2c5530;
+  margin-bottom: 1rem;
+  font-family: 'Times New Roman', serif;
+  border-bottom: 2px solid #e8f5e8;
+  padding-bottom: 0.5rem;
+}
+
+.works-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.works-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e8f5e8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.works-list li:last-child {
+  border-bottom: none;
+}
+
+.works-list strong {
+  color: #2c5530;
+  font-size: 1.1rem;
+}
+
+.work-movements {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+}
+
+.work-difficulty {
+  color: #4a7c59;
+  font-size: 0.9rem;
+}
+
+/* Other Works */
+.other-works {
+  background: #f8f9fa;
+  padding: 3rem;
+  border-radius: 12px;
+  border: 2px solid #e8f5e8;
+}
+
+.other-works h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.work-item {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+  border: 1px solid #e8f5e8;
+  transition: transform 0.3s ease;
+}
+
+.work-item:hover {
+  transform: translateY(-3px);
+}
+
+.work-title {
+  font-weight: bold;
+  color: #2c5530;
+  font-size: 1.1rem;
+}
+
+.work-composer {
+  color: #666;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Malagasy Section */
+.malagasy-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #1e3a28 0%, #2c5530 100%);
+  color: white;
+}
+
+.malagasy-works {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.malagasy-composer {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  padding: 2.5rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.composer-portrait {
+  font-size: 4rem;
+  background: rgba(255,255,255,0.1);
+  color: #e8f5e8;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.composer-details h3 {
+  font-family: 'Times New Roman', serif;
+  color: #e8f5e8;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.composer-style {
+  color: #4a7c59;
+  font-style: italic;
+  margin: 0 0 1.5rem 0;
+}
+
+.signature-work strong {
+  color: white;
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.signature-work p {
+  color: #e8f5e8;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.malagasy-original {
+  background: rgba(255,255,255,0.05);
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.malagasy-original h4 {
+  font-family: 'Times New Roman', serif;
+  color: #e8f5e8;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.3rem;
+}
+
+.original-works {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.original-work {
+  background: rgba(255,255,255,0.03);
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.original-work strong {
+  color: white;
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.original-work ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.original-work li {
+  padding: 0.5rem 0;
+  color: #e8f5e8;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.original-work li:last-child {
+  border-bottom: none;
+}
+
+/* Members Access */
+.members-access {
+  padding: 5rem 0;
+  background: #f8f9fa;
+}
+
+.access-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  background: white;
+  padding: 3rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border: 2px solid #e8f5e8;
+}
+
+.access-info h3 {
+  font-family: 'Times New Roman', serif;
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.access-info p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.access-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #555;
+}
+
+.feature-icon {
+  font-size: 1.2rem;
+}
+
+.access-cta {
+  text-align: center;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e8f5e8;
+}
+
+.access-cta p {
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.access-button {
+  display: inline-block;
+  background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+  color: white;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.access-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 85, 48, 0.3);
+}
+
+/* Final Quote */
+.repertoire-quote {
+  padding: 4rem 0;
+  background: white;
+  text-align: center;
+}
+
+.repertoire-quote blockquote {
+  font-size: 1.4rem;
+  font-style: italic;
+  color: #2c5530;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-left: 4px solid #4a7c59;
+  background: #f8f9fa;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .repertoire-hero {
+    padding: 4rem 1rem;
+  }
+  
+  .works-section,
+  .malagasy-section,
+  .members-access {
+    padding: 3rem 0;
+  }
+  
+  .nav-tabs {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .nav-tab {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .composers-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .composer-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .malagasy-composer {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .access-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+  
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .composer-card,
+  .malagasy-composer,
+  .original-work {
+    padding: 1.5rem;
+  }
+  
+  .other-works {
+    padding: 2rem;
+  }
+  
+  .access-content {
+    padding: 1.5rem;
+  }
+}
