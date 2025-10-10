@@ -1,224 +1,238 @@
-﻿import { PrismaClient } from '@prisma/client';
+﻿// backend/database/seeds/seed.js
+import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+// Ajoutez au début du fichier, après les imports :
+import { connectDB } from './config/database.js';
 
 const prisma = new PrismaClient();
-
-// Liste des administrateurs Cast Cantoria
-const castCantoriaAdmins = [
-  {
-    email: 'ad-castcantoria@outlook.fr',
-    name: 'Administrateur Cast Cantoria',
-    userRole: 'SUPER_ADMIN',
-    choraleRole: 'DIRECTEUR',
-    firstName: 'Administrateur',
-    lastName: 'Cast Cantoria'
-  },
-  {
-    email: 'eric.rasamimanana@gmail.com',
-    name: 'Eric Rasamimanana',
-    userRole: 'ADMIN',
-    choraleRole: 'CHEF_DE_CHOEUR',
-    firstName: 'Eric',
-    lastName: 'Rasamimanana'
-  },
-  {
-    email: 'tena.solution@gmail.com',
-    name: 'Tena Solution',
-    userRole: 'ADMIN',
-    choraleRole: 'CHEF_DE_PUPITRE',
-    firstName: 'Tena',
-    lastName: 'Solution'
-  },
-  {
-    email: 'julesrandriamanantsoa@gmail.com',
-    name: 'Jules Randriamanantsoa',
-    userRole: 'ADMIN',
-    choraleRole: 'MUSICIEN',
-    firstName: 'Jules',
-    lastName: 'Randriamanantsoa'
-  },
-  {
-    email: 'tovoniaina.rahendrison@gmail.com',
-    name: 'Tovoniaina Rahendrison',
-    userRole: 'ADMIN',
-    choraleRole: 'CHEF_DE_PUPITRE',
-    firstName: 'Tovoniaina',
-    lastName: 'Rahendrison'
-  }
-];
-
-async function createAdminUsers() {
-  console.log('👑 Création des administrateurs Cast Cantoria...');
-  
-  let createdCount = 0;
-  let updatedCount = 0;
-
-  for (const adminData of castCantoriaAdmins) {
-    try {
-      // Vérifier si l'utilisateur existe déjà
-      const existingUser = await prisma.user.findUnique({
-        where: { email: adminData.email },
-        include: { member: true }
-      });
-
-      if (existingUser) {
-        console.log(`✅ ${adminData.email} existe déjà`);
-        
-        // Mettre à jour le rôle si nécessaire
-        if (existingUser.role !== adminData.userRole) {
-          await prisma.user.update({
-            where: { email: adminData.email },
-            data: { role: adminData.userRole }
-          });
-          console.log(`🔄 Rôle utilisateur mis à jour pour ${adminData.email}`);
-          updatedCount++;
-        }
-        continue;
-      }
-
-      // Créer un mot de passe temporaire sécurisé
-      const tempPassword = `CastCantoria2024!`;
-      const hashedPassword = await bcrypt.hash(tempPassword, 12);
-
-      // Créer l'utilisateur admin avec le membre associé
-      await prisma.user.create({
-        data: {
-          email: adminData.email,
-          name: adminData.name,
-          password: hashedPassword,
-          role: adminData.userRole,
-          member: {
-            create: {
-              firstName: adminData.firstName,
-              lastName: adminData.lastName,
-              phone: '+261 XX XX XXX XX',
-              address: 'Antananarivo, Madagascar',
-              choraleRole: adminData.choraleRole,
-              joinDate: new Date(),
-              favoriteVerse: 'Que tout ce qui respire loue l\'Éternel! Louez l\'Éternel! - Psaume 150:6',
-              testimony: `Administrateur de Cast Cantoria - ${adminData.userRole}`,
-              isActive: true
-            }
-          }
-        }
-      });
-
-      console.log(`✅ ${adminData.email} créé avec succès`);
-      console.log(`   📧 Email: ${adminData.email}`);
-      console.log(`   🔑 Mot de passe temporaire: ${tempPassword}`);
-      console.log(`   👑 Rôle application: ${adminData.userRole}`);
-      console.log(`   🎵 Rôle chorale: ${adminData.choraleRole}`);
-      console.log('   ──────────────────────────');
-      createdCount++;
-
-    } catch (error) {
-      console.error(`❌ Erreur avec ${adminData.email}:`, error.message);
-    }
-  }
-
-  console.log(`📊 Résumé création admins: ${createdCount} créés, ${updatedCount} mis à jour`);
-  return { created: createdCount, updated: updatedCount };
-}
-
-async function createInitialAdmin() {
-  console.log('🌱 Création de l\'admin principal initial...');
-  
-  const hashedPassword = await bcrypt.hash('admin123', 12);
-  
-  const admin = await prisma.user.upsert({
-    where: { email: 'admin@castcantoria.com' },
-    update: {
-      role: 'SUPER_ADMIN'
-    },
-    create: {
-      email: 'admin@castcantoria.com',
-      name: 'Administrateur Principal Cast Cantoria',
-      password: hashedPassword,
-      role: 'SUPER_ADMIN',
-      member: {
-        create: {
-          firstName: 'Administrateur',
-          lastName: 'Principal',
-          phone: '+261 XX XX XXX XX',
-          address: 'Antananarivo, Madagascar',
-          choraleRole: 'DIRECTEUR',
-          joinDate: new Date(),
-          favoriteVerse: 'Chantez à l\'Éternel un cantique nouveau! - Psaume 96:1',
-          testimony: 'Administrateur principal du système Cast Cantoria',
-          isActive: true
-        }
-      }
-    }
-  });
-
-  console.log(`✅ Admin principal: ${admin.email}`);
-  return admin;
-}
-
-async function createSampleEvents(authorId) {
-  console.log('📅 Création d\'événements de test...');
-  
-  const events = await prisma.event.createMany({
-    data: [
-      {
-        title: 'Concert de Printemps Sacré',
-        description: 'Un magnifique concert mettant en valeur nos plus belles pièces chorales pour célébrer le printemps et la résurrection.',
-        date: new Date('2024-10-20T20:00:00'),
-        location: 'Cathédrale Saint-Louis, Tananarive',
-        imageUrl: '/images/concert1.jpg',
-        authorId: authorId
-      },
-      {
-        title: 'Festival de Musique Sacrée de Madagascar',
-        description: 'Participation au festival annuel de musique sacrée avec un programme spécial Cast Cantoria.',
-        date: new Date('2024-11-15T19:30:00'),
-        location: 'Basilique Saint-Pierre, Antsirabe',
-        imageUrl: '/images/chorale-1.jpg',
-        authorId: authorId
-      }
-    ]
-  });
-
-  console.log(`✅ ${events.count} événements créés`);
-  return events;
-}
+// Connexion à la base de données
+connectDB().then(() => {
+  console.log('✅ Database connection established');
+}).catch((error) => {
+  console.error('❌ Failed to connect to database:', error);
+  process.exit(1);
+});
 
 async function main() {
-  console.log('🚀 DÉBUT DU SEED COMPLET CAST CANTORIA');
-  console.log('========================================');
+  console.log('🌱 Starting seed database...');
   
   try {
-    // 1. Créer l'admin principal
-    const mainAdmin = await createInitialAdmin();
+    // Vérifier la connexion
+    await prisma.$connect();
+    console.log('✅ Database connected for seeding');
     
-    // 2. Créer les 5 administrateurs Cast Cantoria
-    const adminResults = await createAdminUsers();
+    // Nettoyer la base (seulement en développement)
+    if (process.env.NODE_ENV === 'development') {
+      console.log('🧹 Cleaning database (development mode)...');
+      await prisma.media.deleteMany();
+      await prisma.event.deleteMany();
+      await prisma.post.deleteMany();
+      await prisma.member.deleteMany();
+      await prisma.user.deleteMany();
+    }
     
-    // 3. Créer les données de test
-    const events = await createSampleEvents(mainAdmin.id);
-
-    console.log('\n🎉 SEED TERMINÉ AVEC SUCCÈS !');
-    console.log('📊 RÉCAPITULATIF DES DONNÉES CRÉÉES:');
-    console.log(`   👑 Administrateurs: ${adminResults.created + 1}`);
-    console.log(`   📅 Événements: ${events.count}`);
-    console.log('\n🔐 INFORMATIONS DE CONNEXION:');
-    console.log('   Super Admin: ad-castcantoria@outlook.fr / CastCantoria2024!');
-    console.log('   Autres admins: CastCantoria2024!');
-    console.log('\n⚠️  IMPORTANT: Changez les mots de passe après la première connexion!');
-
+    // Créer les administrateurs
+    console.log('👑 Creating admin accounts...');
+    
+    const adminUsers = [
+      {
+        email: 'ad-castcantoria@outlook.fr',
+        password: 'CastCantoria2024!',
+        name: 'C.A.S.T. Super Admin',
+        role: 'SUPER_ADMIN',
+        member: {
+          firstName: 'Super',
+          lastName: 'Admin',
+          choraleRole: 'DIRECTEUR',
+          phone: '+261 34 07 004 05'
+        }
+      },
+      {
+        email: 'admin1@castcantoria.org',
+        password: 'Admin123!',
+        name: 'Admin One',
+        role: 'ADMIN',
+        member: {
+          firstName: 'Admin',
+          lastName: 'One',
+          choraleRole: 'CHEF_DE_CHOEUR',
+          phone: '+261 34 00 000 01'
+        }
+      },
+      {
+        email: 'admin2@castcantoria.org', 
+        password: 'Admin123!',
+        name: 'Admin Two',
+        role: 'ADMIN',
+        member: {
+          firstName: 'Admin',
+          lastName: 'Two',
+          choraleRole: 'ACCOMPAGNATEUR',
+          phone: '+261 34 00 000 02'
+        }
+      },
+      {
+        email: 'admin3@castcantoria.org',
+        password: 'Admin123!',
+        name: 'Admin Three',
+        role: 'ADMIN',
+        member: {
+          firstName: 'Admin',
+          lastName: 'Three',
+          choraleRole: 'SECRETAIRE',
+          phone: '+261 34 00 000 03'
+        }
+      },
+      {
+        email: 'admin4@castcantoria.org',
+        password: 'Admin123!',
+        name: 'Admin Four',
+        role: 'ADMIN',
+        member: {
+          firstName: 'Admin',
+          lastName: 'Four',
+          choraleRole: 'TRESORIER',
+          phone: '+261 34 00 000 04'
+        }
+      }
+    ];
+    
+    for (const adminData of adminUsers) {
+      const existingUser = await prisma.user.findUnique({
+        where: { email: adminData.email }
+      });
+      
+      if (!existingUser) {
+        const hashedPassword = await bcrypt.hash(adminData.password, 12);
+        
+        await prisma.user.create({
+          data: {
+            email: adminData.email,
+            password: hashedPassword,
+            name: adminData.name,
+            role: adminData.role,
+            member: {
+              create: {
+                firstName: adminData.member.firstName,
+                lastName: adminData.member.lastName,
+                choraleRole: adminData.member.choraleRole,
+                phone: adminData.member.phone || '',
+                joinDate: new Date(),
+                isActive: true
+              }
+            }
+          }
+        });
+        console.log(`✅ Created admin: ${adminData.email}`);
+      } else {
+        console.log(`⚠️ Admin already exists: ${adminData.email}`);
+      }
+    }
+    
+    // Créer des événements de test
+    console.log('📅 Creating sample events...');
+    
+    const adminUser = await prisma.user.findFirst({
+      where: { role: 'SUPER_ADMIN' }
+    });
+    
+    if (adminUser) {
+      const sampleEvents = [
+        {
+          title: "Concert de Printemps",
+          description: "Un concert célébrant l'arrivée du printemps avec des œuvres sacrées et classiques. Au programme : Mozart, Bach et des compositions traditionnelles malgaches.",
+          date: new Date('2024-04-15T20:00:00'),
+          location: "Église Saint-Pierre, Antananarivo",
+          imageUrl: "/images/concert1.jpg"
+        },
+        {
+          title: "Festival de Musique Sacrée",
+          description: "Participation au festival annuel de musique sacrée de Madagascar. Une occasion unique de découvrir les chorales de toute l'île.", 
+          date: new Date('2024-05-20T19:30:00'),
+          location: "Cathédrale d'Andohalo, Antananarivo",
+          imageUrl: "/images/concert2.jpg"
+        },
+        {
+          title: "Messe de Noël Solennelle",
+          description: "Célébration spéciale de Noël avec la chorale C.A.S.T. Cantoria. Chants traditionnels de Noël et polyphonies sacrées.",
+          date: new Date('2024-12-24T22:00:00'),
+          location: "Cathédrale Catholique, Analakely",
+          imageUrl: "/images/concert3.jpg"
+        }
+      ];
+      
+      for (const eventData of sampleEvents) {
+        const existingEvent = await prisma.event.findFirst({
+          where: { title: eventData.title }
+        });
+        
+        if (!existingEvent) {
+          await prisma.event.create({
+            data: {
+              ...eventData,
+              authorId: adminUser.id
+            }
+          });
+          console.log(`✅ Created event: ${eventData.title}`);
+        } else {
+          console.log(`⚠️ Event already exists: ${eventData.title}`);
+        }
+      }
+    }
+    
+    // Créer des médias de démonstration
+    console.log('🖼️ Creating sample media...');
+    
+    if (adminUser) {
+      const sampleMedia = [
+        {
+          title: "Répétition Chorale",
+          description: "Séance de répétition des sopranos et altos",
+          url: "/images/gallery/repetition1.jpg",
+          type: "IMAGE"
+        },
+        {
+          title: "Concert en Cathédrale",
+          description: "Performance lors du concert de Pâques",
+          url: "/images/gallery/concert-cathedrale.jpg", 
+          type: "IMAGE"
+        }
+      ];
+      
+      for (const mediaData of sampleMedia) {
+        const existingMedia = await prisma.media.findFirst({
+          where: { title: mediaData.title }
+        });
+        
+        if (!existingMedia) {
+          await prisma.media.create({
+            data: {
+              ...mediaData,
+              uploadedById: adminUser.id
+            }
+          });
+          console.log(`✅ Created media: ${mediaData.title}`);
+        }
+      }
+    }
+    
+    console.log('🎉 Seed completed successfully!');
+    console.log('📊 Summary:');
+    console.log(`- Admins: ${await prisma.user.count({ where: { role: { in: ['ADMIN', 'SUPER_ADMIN'] } } })}`);
+    console.log(`- Events: ${await prisma.event.count()}`);
+    console.log(`- Media: ${await prisma.media.count()}`);
+    
   } catch (error) {
-    console.error('❌ ERREUR LORS DU SEED:', error);
+    console.error('❌ Seed error:', error);
     throw error;
   }
 }
 
-// Exécution du script
 main()
   .catch((e) => {
-    console.error('💥 Échec du seed:', e);
+    console.error('❌ Fatal seed error:', e);
     process.exit(1);
   })
   .finally(async () => {
     await prisma.$disconnect();
-    console.log('\n🔚 Connexion à la base de données fermée.');
   });

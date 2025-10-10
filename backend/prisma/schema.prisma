@@ -1,53 +1,49 @@
+// backend/prisma/schema.prisma
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
   password  String
-  name      String
-  role      UserRole @default(MEMBER)
-  avatarUrl String?  @default("/images/avatar-default.jpg")
-
-  // Relations
-  member        Member?
-  events        Event[]
-  posts         Post[]
-  pages         Page[]
-  uploadedMedia Media[]
-
+  name      String?
+  role      Role     @default(MEMBER)
+  avatarUrl String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
+  
+  member    Member?
+  events    Event[]
+  media     Media[]
+  posts     Post[]
+  
   @@map("users")
 }
 
 model Member {
-  id            String   @id @default(cuid())
-  firstName     String
-  lastName      String
-  phone         String?
-  address       String?
-  voiceType     VoiceType?
-  choraleRole   ChoraleRole @default(CHORISTE)
-  joinDate      DateTime @default(now())
+  id           String   @id @default(cuid())
+  firstName    String
+  lastName     String
+  phone        String?
+  address      String?
+  voiceType    VoiceType? @default(SOPRANO)
+  choraleRole  String   @default("CHORISTE")
+  joinDate     DateTime @default(now())
   favoriteVerse String?
-  testimony     String?
-  isActive      Boolean  @default(true)
-
-  // Relation avec User
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  testimony    String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
   userId String @unique
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
   @@map("members")
 }
 
@@ -58,94 +54,61 @@ model Event {
   date        DateTime
   location    String?
   imageUrl    String?
-
-  // Relation avec User (auteur)
-  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
   authorId String
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
+  author   User   @relation(fields: [authorId], references: [id])
+  
   @@map("events")
+}
+
+model Media {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  url         String
+  type        MediaType @default(IMAGE)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  uploadedById String
+  uploadedBy   User   @relation(fields: [uploadedById], references: [id])
+  
+  @@map("media")
 }
 
 model Post {
   id          String   @id @default(cuid())
   title       String
-  content     String
+  content     String?
   excerpt     String?
-  slug        String   @unique
-  imageUrl    String?
   isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
   
-  // Relation avec User
-  author   User   @relation(fields: [authorId], references: [id])
   authorId String
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
+  author   User   @relation(fields: [authorId], references: [id])
+  
   @@map("posts")
 }
 
-model Page {
-  id              String   @id @default(cuid())
-  title           String
-  content         String
-  slug            String   @unique
-  metaTitle       String?
-  metaDescription String?
-  isPublished     Boolean  @default(true)
-  
-  // Relation avec User
-  author   User   @relation(fields: [authorId], references: [id])
-  authorId String
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@map("pages")
-}
-
-model Media {
-  id           String   @id @default(cuid())
-  filename     String
-  originalName String
-  mimeType     String
-  size         Int
-  url          String
-  thumbnailUrl String?
-  
-  // Relation avec User
-  uploadedBy   User   @relation(fields: [uploadedById], references: [id])
-  uploadedById String
-
-  createdAt DateTime @default(now())
-
-  @@map("media")
-}
-
-// --- ENUMS POUR LES RÔLES ---
-
-enum UserRole {
+enum Role {
   SUPER_ADMIN
   ADMIN
-  MODERATOR
   MEMBER
-}
-
-enum ChoraleRole {
-  DIRECTEUR
-  CHEF_DE_CHOEUR
-  CHEF_DE_PUPITRE
-  CHORISTE
-  MUSICIEN
-  BENEVOLE
 }
 
 enum VoiceType {
   SOPRANO
   ALTO
   TENOR
-  BASSE
+  BASS
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
 }
