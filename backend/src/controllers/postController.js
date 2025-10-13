@@ -1,109 +1,60 @@
-﻿import { prisma } from '../config/database.js';
-
-export const createPost = async (req, res) => {
-  try {
-    const { title, content, excerpt, tags, published } = req.body;
-
-    const post = await prisma.post.create({
-      data: {
-        title,
-        content,
-        excerpt,
-        tags: tags || [],
-        published: published || false,
-        slug: generateSlug(title),
-        authorId: req.user.id
-      },
-      include: {
-        author: {
-          select: {
-            name: true,
-            email: true
-          }
-        }
-      }
-    });
-
-    res.status(201).json(post);
-  } catch (error) {
-    console.error('Erreur création article:', error);
-    res.status(500).json({ error: 'Erreur lors de la création de l\'article' });
-  }
-};
+﻿import { PrismaClient } from '@prisma/client';
+const prisma = new PrismaClient();
 
 export const getPosts = async (req, res) => {
   try {
-    const { published, page = 1, limit = 10 } = req.query;
-    
-    const where = {};
-    if (published !== undefined) {
-      where.published = published === 'true';
-    }
-
     const posts = await prisma.post.findMany({
-      where,
-      include: {
-        author: {
-          select: {
-            name: true,
-            email: true
-          }
-        }
-      },
-      orderBy: {
-        createdAt: 'desc'
-      },
-      skip: (page - 1) * limit,
-      take: parseInt(limit)
+      include: { author: { select: { name: true } } },
+      orderBy: { createdAt: 'desc' }
     });
-
-    const total = await prisma.post.count({ where });
-
-    res.json({
-      posts,
-      pagination: {
-        page: parseInt(page),
-        limit: parseInt(limit),
-        total,
-        pages: Math.ceil(total / limit)
-      }
-    });
+    res.json(posts);
   } catch (error) {
-    res.status(500).json({ error: 'Erreur lors de la récupération des articles' });
+    console.error('Error getting posts:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
   }
 };
 
-export const getPostBySlug = async (req, res) => {
+export const getPostById = async (req, res) => {
   try {
-    const { slug } = req.params;
-
-    const post = await prisma.post.findUnique({
-      where: { slug },
-      include: {
-        author: {
-          select: {
-            name: true,
-            email: true
-          }
-        }
-      }
-    });
-
-    if (!post) {
-      return res.status(404).json({ error: 'Article non trouvé' });
-    }
-
+    const { id } = req.params;
+    const post = await prisma.post.findUnique({ where: { id } });
     res.json(post);
   } catch (error) {
-    res.status(500).json({ error: 'Erreur lors de la récupération de l\'article' });
+    console.error('Error getting post:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
   }
 };
 
-function generateSlug(title) {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9 -]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim();
-}
+export const createPost = async (req, res) => {
+  try {
+    const post = await prisma.post.create({ 
+      data: { ...req.body, authorId: 'default-user-id' }
+    });
+    res.status(201).json(post);
+  } catch (error) {
+    console.error('Error creating post:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+};
+
+export const updatePost = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const post = await prisma.post.update({ where: { id }, data: req.body });
+    res.json(post);
+  } catch (error) {
+    console.error('Error updating post:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+};
+
+export const deletePost = async (req, res) => {
+  try {
+    const { id } = req.params;
+    await prisma.post.delete({ where: { id } });
+    res.json({ message: 'Post supprimé' });
+  } catch (error) {
+    console.error('Error deleting post:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+};

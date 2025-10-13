@@ -1,28 +1,69 @@
-﻿// backend/src/controllers/memberController.js
-const uploadAvatar = async (req, res) => {
-  try {
-    // Prière avant traitement
-    console.log("🙏 Début de l'upload - Que l'Esprit Saint guide ce fichier");
-    
-    const result = await cloudinary.uploader.upload(req.file.path, {
-      folder: "cast-cantoria/members/avatars",
-      transformation: [
-        { width: 300, height: 300, crop: "fill" },
-        { quality: "auto" }
-      ]
-    });
+﻿import { PrismaClient } from '@prisma/client';
+const prisma = new PrismaClient();
 
-    // Bénédiction du lien généré
-    return res.status(200).json({
-      success: true,
-      message: "Avatar uploadé avec grâce",
-      avatarUrl: result.secure_url
+export const getMembers = async (req, res) => {
+  try {
+    const members = await prisma.member.findMany({
+      include: { user: { select: { email: true, name: true } } },
+      orderBy: { firstName: 'asc' }
     });
+    res.json(members);
   } catch (error) {
-    console.error("Erreur lors de l'upload:", error);
-    return res.status(500).json({
-      success: false,
-      message: "L'upload a rencontré une difficulté"
+    console.error('Error getting members:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+};
+
+export const getMemberById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const member = await prisma.member.findUnique({ 
+      where: { id },
+      include: { user: { select: { email: true, name: true } } }
     });
+    
+    if (!member) {
+      return res.status(404).json({ error: 'Membre non trouvé' });
+    }
+    
+    res.json(member);
+  } catch (error) {
+    console.error('Error getting member:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+};
+
+export const createMember = async (req, res) => {
+  try {
+    const member = await prisma.member.create({ data: req.body });
+    res.status(201).json(member);
+  } catch (error) {
+    console.error('Error creating member:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+};
+
+export const updateMember = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const member = await prisma.member.update({
+      where: { id },
+      data: req.body
+    });
+    res.json(member);
+  } catch (error) {
+    console.error('Error updating member:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+};
+
+export const deleteMember = async (req, res) => {
+  try {
+    const { id } = req.params;
+    await prisma.member.delete({ where: { id } });
+    res.json({ message: 'Membre supprimé' });
+  } catch (error) {
+    console.error('Error deleting member:', error);
+    res.status(500).json({ error: 'Erreur serveur' });
   }
 };
