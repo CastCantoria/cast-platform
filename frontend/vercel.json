@@ -1,5 +1,6 @@
 ﻿{
   "version": 2,
+  "name": "cast-cantoria-platform",
   "builds": [
     {
       "src": "package.json",
@@ -16,7 +17,7 @@
     }
   ],
   "env": {
-    "VITE_API_URL": "@vite_api_url",
-    "VITE_BACKEND_URL": "@vite_backend_url"
+    "VITE_APP_NAME": "Cast Cantoria",
+    "VITE_APP_VERSION": "1.0.0"
   }
 }
