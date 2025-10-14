@@ -1,8 +1,18 @@
 ﻿import React, { createContext, useState, useContext, useEffect } from 'react';
-import { authAPI } from '../services/api';
+import { 
+  loginUser, 
+  registerUser, 
+  logoutUser, 
+  loginWithGoogle, 
+  resetPassword as resetPasswordAPI,  // ← Renommé pour éviter le conflit
+  getCurrentUser 
+} from '../services/api';
+import { usersAPI } from '../services/api';
 
+// Création du contexte
 const AuthContext = createContext();
 
+// Hook personnalisé pour utiliser le contexte
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
@@ -11,154 +21,352 @@ export const useAuth = () => {
   return context;
 };
 
+// Provider
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userProfile, setUserProfile] = useState(null);
+  const [permissions, setPermissions] = useState({
+    isAuthenticated: false,
+    isAdmin: false,
+    isModerator: false,
+    role: null
+  });
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  useEffect(() => {
-    checkAuth();
-  }, []);
-
-  const checkAuth = async () => {
+  // Créer ou récupérer le profil utilisateur
+  const syncUserProfile = async (user) => {
     try {
-      const token = localStorage.getItem('token');
-      
-      if (!token) {
-        setLoading(false);
+      if (!user) {
+        setUserProfile(null);
+        setPermissions({
+          isAuthenticated: false,
+          isAdmin: false,
+          isModerator: false,
+          role: null
+        });
         return;
       }
 
-      // Vérifier auprès de l'API si le token est toujours valide
-      const response = await authAPI.verifyToken();
+      // Vérifier si le profil existe
+      const profileResult = await usersAPI.getUserProfile(user.uid);
       
-      if (response.data.valid) {
-        const userData = response.data.user;
-        setCurrentUser(userData);
-        setIsAuthenticated(true);
-        localStorage.setItem('user', JSON.stringify(userData));
+      if (profileResult.error || !profileResult.user) {
+        // Créer un nouveau profil
+        const createResult = await usersAPI.createUserProfile({
+          uid: user.uid,  // ← Ajouté pour assurer la cohérence
+          displayName: user.displayName,
+          email: user.email,
+          photoURL: user.photoURL
+        });
+        
+        if (createResult.user) {
+          setUserProfile(createResult.user);
+          setPermissions({
+            isAuthenticated: true,
+            isAdmin: createResult.user.role === 'Admin',  // ← Majuscule cohérente
+            isModerator: ['Admin', 'Moderator'].includes(createResult.user.role),  // ← Majuscule cohérente
+            role: createResult.user.role
+          });
+          console.log('✅ Profil utilisateur synchronisé:', createResult.user);
+        }
       } else {
-        // Token invalide, déconnecter
-        logout();
+        // Profil existant
+        setUserProfile(profileResult.user);
+        setPermissions({
+          isAuthenticated: true,
+          isAdmin: profileResult.user.role === 'Admin',  // ← Majuscule cohérente
+          isModerator: ['Admin', 'Moderator'].includes(profileResult.user.role),  // ← Majuscule cohérente
+          role: profileResult.user.role
+        });
+        console.log('✅ Profil utilisateur chargé:', profileResult.user);
       }
     } catch (error) {
-      console.error('Erreur vérification auth:', error);
-      // En cas d'erreur, on déconnecte pour être sûr
-      logout();
+      console.error('❌ Erreur synchronisation profil:', error);
+    }
+  };
+
+  // Vérifier l'état d'authentification au chargement
+  useEffect(() => {
+    const checkAuthState = async () => {
+      try {
+        setLoading(true);
+        const user = await getCurrentUser();
+        
+        if (user) {
+          const userData = {
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName,
+            photoURL: user.photoURL,
+            emailVerified: user.emailVerified
+          };
+          setCurrentUser(userData);
+          
+          // Synchroniser le profil
+          await syncUserProfile(user);
+          
+          console.log('👤 Utilisateur connecté:', userData);
+        } else {
+          setCurrentUser(null);
+          setUserProfile(null);
+          setPermissions({
+            isAuthenticated: false,
+            isAdmin: false,
+            isModerator: false,
+            role: null
+          });
+          console.log('👤 Aucun utilisateur connecté');
+        }
+      } catch (error) {
+        console.error('❌ Erreur vérification auth:', error);
+        setError('Erreur de vérification de connexion');
+        setCurrentUser(null);
+        setUserProfile(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkAuthState();
+  }, []);
+
+  // Inscription
+  const signup = async (email, password, userData = {}) => {
+    try {
+      setError('');
+      setLoading(true);
+      
+      const result = await registerUser(email, password, userData);
+      
+      if (result.error) {
+        setError(result.error);
+        return { success: false, error: result.error };
+      }
+      
+      if (result.user) {
+        const formattedUser = {
+          uid: result.user.uid,
+          email: result.user.email,
+          displayName: result.user.displayName || userData.displayName,
+          photoURL: result.user.photoURL,
+          emailVerified: result.user.emailVerified
+        };
+        
+        setCurrentUser(formattedUser);
+        await syncUserProfile(result.user);
+        return { success: true, user: formattedUser };
+      }
+      
+    } catch (error) {
+      const errorMsg = error.message || 'Erreur lors de l\'inscription';
+      setError(errorMsg);
+      return { success: false, error: errorMsg };
     } finally {
       setLoading(false);
     }
   };
 
+  // Connexion
   const login = async (email, password) => {
     try {
+      setError('');
       setLoading(true);
-      const response = await authAPI.login(email, password);
-      const { user, token } = response.data;
-
-      console.log('✅ Données utilisateur reçues:', user); // DEBUG
-
-      // Sauvegarder dans le localStorage
-      localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user));
-
-      // Mettre à jour le state
-      setCurrentUser(user);
-      setIsAuthenticated(true);
-
-      return { success: true, user };
+      
+      const result = await loginUser(email, password);
+      
+      if (result.error) {
+        setError(result.error);
+        throw new Error(result.error);
+      }
+      
+      if (result.user) {
+        const formattedUser = {
+          uid: result.user.uid,
+          email: result.user.email,
+          displayName: result.user.displayName,
+          photoURL: result.user.photoURL,
+          emailVerified: result.user.emailVerified
+        };
+        
+        setCurrentUser(formattedUser);
+        await syncUserProfile(result.user);
+        return formattedUser;
+      }
+      
     } catch (error) {
-      console.error('❌ Erreur connexion:', error);
-      const errorMessage = error.response?.data?.error || 'Erreur de connexion';
-      return { success: false, error: errorMessage };
+      setError(error.message);
+      throw error;
     } finally {
       setLoading(false);
     }
   };
 
-  const register = async (userData) => {
+  // Connexion Google
+  const googleSignIn = async () => {
     try {
+      setError('');
       setLoading(true);
-      const response = await authAPI.register(userData);
-      const { user, token } = response.data;
-
-      // Sauvegarder dans le localStorage
-      localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user));
-
-      // Mettre à jour le state
-      setCurrentUser(user);
-      setIsAuthenticated(true);
-
-      return { success: true, user };
+      
+      const result = await loginWithGoogle();
+      
+      if (result.error) {
+        setError(result.error);
+        throw new Error(result.error);
+      }
+      
+      if (result.user) {
+        const formattedUser = {
+          uid: result.user.uid,
+          email: result.user.email,
+          displayName: result.user.displayName,
+          photoURL: result.user.photoURL,
+          emailVerified: result.user.emailVerified
+        };
+        
+        setCurrentUser(formattedUser);
+        await syncUserProfile(result.user);
+        return formattedUser;
+      }
+      
     } catch (error) {
-      console.error('Erreur inscription:', error);
-      const errorMessage = error.response?.data?.error || "Erreur lors de l'inscription";
-      return { success: false, error: errorMessage };
+      setError(error.message);
+      throw error;
     } finally {
       setLoading(false);
     }
   };
 
-  const logout = () => {
-    // Nettoyer le localStorage
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    
-    // Nettoyer les states
-    setCurrentUser(null);
-    setIsAuthenticated(false);
-    
-    // Rediriger vers la page d'accueil
-    window.location.href = '/';
+  // Déconnexion
+  const logout = async () => {
+    try {
+      setError('');
+      setLoading(true);
+      
+      const result = await logoutUser();
+      
+      if (result.error) {
+        setError(result.error);
+        return { success: false, error: result.error };
+      }
+      
+      setCurrentUser(null);
+      setUserProfile(null);
+      setPermissions({
+        isAuthenticated: false,
+        isAdmin: false,
+        isModerator: false,
+        role: null
+      });
+      
+      console.log('👤 Utilisateur déconnecté');
+      return { success: true };
+      
+    } catch (error) {
+      const errorMsg = error.message || 'Erreur lors de la déconnexion';
+      setError(errorMsg);
+      return { success: false, error: errorMsg };
+    } finally {
+      setLoading(false);
+    }
   };
 
+  // Réinitialisation mot de passe (corrigé)
+  const resetPassword = async (email) => {
+    try {
+      setError('');
+      setLoading(true);
+      
+      const result = await resetPasswordAPI(email);  // ← Utilise la fonction renommée
+      
+      if (result.error) {
+        setError(result.error);
+        return { success: false, error: result.error };
+      }
+      
+      return { success: true };
+      
+    } catch (error) {
+      const errorMsg = error.message || 'Erreur lors de la réinitialisation';
+      setError(errorMsg);
+      return { success: false, error: errorMsg };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Mettre à jour le profil utilisateur
   const updateProfile = async (profileData) => {
     try {
-      const response = await authAPI.updateProfile(profileData);
-      const updatedUser = response.data.user;
+      setError('');
+      setLoading(true);
       
-      // Mettre à jour le state et le localStorage
-      setCurrentUser(updatedUser);
-      localStorage.setItem('user', JSON.stringify(updatedUser));
+      const result = await usersAPI.updateUserProfile(profileData);
       
-      return { success: true, user: updatedUser };
+      if (result.error) {
+        setError(result.error);
+        return { success: false, error: result.error };
+      }
+      
+      // Recharger le profil
+      await syncUserProfile(currentUser);
+      
+      return { success: true };
+      
     } catch (error) {
-      console.error('Erreur mise à jour profil:', error);
-      const errorMessage = error.response?.data?.error || 'Erreur lors de la mise à jour';
-      return { success: false, error: errorMessage };
+      const errorMsg = error.message || 'Erreur lors de la mise à jour du profil';
+      setError(errorMsg);
+      return { success: false, error: errorMsg };
+    } finally {
+      setLoading(false);
     }
   };
 
-  // Fonction pour vérifier les permissions
-  const hasRole = (roles) => {
-    if (!currentUser || !Array.isArray(roles)) return false;
-    return roles.includes(currentUser.role);
+  // Rafraîchir les données utilisateur
+  const refreshUserData = async () => {
+    if (currentUser) {
+      await syncUserProfile(currentUser);
+    }
   };
 
+  // Effacer les erreurs
+  const clearError = () => {
+    setError('');
+  };
+
+  // Valeur du contexte
   const value = {
-    // States
-    user: currentUser,
-    isAuthenticated,
+    // États
+    currentUser,
+    userProfile,
+    permissions,
     loading,
+    error,
     
-    // Actions
+    // Méthodes d'authentification
     login,
-    register,
+    signup,
     logout,
-    updateProfile,
-    checkAuth,
-    hasRole,
+    googleSignIn,
+    resetPassword,
+    clearError,
     
-    // Helpers (pour faciliter l'accès aux données)
-    isAdmin: currentUser?.role === 'ADMIN' || currentUser?.role === 'SUPER_ADMIN',
-    isSuperAdmin: currentUser?.role === 'SUPER_ADMIN',
-    isMember: currentUser?.role === 'MEMBER'
+    // Permissions
+    isAuthenticated: permissions.isAuthenticated,
+    isAdmin: permissions.isAdmin,
+    isModerator: permissions.isModerator,
+    userRole: permissions.role,
+    
+    // Méthodes de profil
+    updateProfile,
+    refreshUserData
   };
 
   return (
     <AuthContext.Provider value={value}>
-      {children}
+      {children}  {/* ← Retiré !loading pour afficher même pendant le chargement */}
     </AuthContext.Provider>
   );
 };
+
+export default AuthContext;

@@ -1,174 +1,213 @@
-// frontend/src/pages/Home.jsx
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { eventsAPI } from '../services/api';
+import { eventsAPI, postsAPI } from '../services/api';
 import './Home.css';
 
 const Home = () => {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
+  const [recentPosts, setRecentPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    loadHomeData();
+    const fetchHomeData = async () => {
+      try {
+        setLoading(true);
+        setError('');
+
+        // Récupérer les événements à venir
+        const eventsResult = await eventsAPI.getUpcomingEvents(3);
+        if (eventsResult.error) {
+          throw new Error(eventsResult.error);
+        }
+        setUpcomingEvents(eventsResult.events);
+
+        // Récupérer les articles récents
+        const postsResult = await postsAPI.getRecentPosts(3);
+        if (postsResult.error) {
+          throw new Error(postsResult.error);
+        }
+        setRecentPosts(postsResult.posts);
+
+      } catch (err) {
+        console.error('Erreur chargement page d\'accueil:', err);
+        setError('Erreur lors du chargement des données');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchHomeData();
   }, []);
 
-  const loadHomeData = async () => {
+  // Formater la date
+  const formatDate = (timestamp) => {
+    if (!timestamp) return 'Date non définie';
+    
     try {
-      const [eventsResponse] = await Promise.all([
-        eventsAPI.getUpcoming()
-      ]);
-      
-      setUpcomingEvents(eventsResponse.data || []);
+      const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      return new Intl.DateTimeFormat('fr-FR', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(date);
     } catch (error) {
-      console.error('Erreur chargement données accueil:', error);
-      // Données de fallback
-      setUpcomingEvents([
-        {
-          id: 1,
-          title: "Concert de Noël 2024",
-          date: "2024-12-24T20:00:00.000Z",
-          location: "Cathédrale d'Andohalo",
-          description: "Venez célébrer Noël avec le C.A.S.T. Cantoria"
-        }
-      ]);
-    } finally {
-      setLoading(false);
+      console.error('Erreur formatage date:', error);
+      return 'Date invalide';
     }
   };
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('fr-FR', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
+  if (loading) {
+    return (
+      <div className="home-container">
+        <div className="loading-spinner">
+          <div className="spinner"></div>
+          <p>Chargement...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="home-page">
+    <div className="home-container">
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
-          <h1 className="hero-title">𝕮.𝕬.𝕾.𝕿.</h1>
-          <h2 className="hero-subtitle">𝕮𝖍𝖔𝖊𝖚𝖗 𝕬𝖗𝖙𝖎𝖘𝖎𝖙𝖎𝖖𝖚𝖊 & 𝕾𝖕𝖎𝖗𝖎𝖙𝖚𝖊𝖑 𝖉𝖊 𝕿𝖆𝖓𝖆</h2>
-          <p className="hero-tagline">Cantoria - Quand la voix devient prière</p>
-          
-          <div className="hero-divider"></div>
-          
-          <blockquote className="hero-quote">
-            "Quand l'art devient prière, la musique touche l'âme"
-          </blockquote>
-
-          {/* Informations de contact */}
-          <div className="hero-contact">
-            <p>📞 +261 34 11 361 57</p>
-            <p>📱 +261 32 91 828 83 (WhatsApp)</p>
-            <p>📧 ad-castcantoria@outlook.fr</p>
+          <h1>Bienvenue au C.A.S.T. Cantoria</h1>
+          <p className="hero-subtitle">
+            Chorale Amateur de Saint-Thibault des Vignes<br />
+            Partager la passion du chant choral depuis plus de 20 ans
+          </p>
+          <div className="hero-actions">
+            <Link to="/events" className="btn btn-primary">
+              Voir nos événements
+            </Link>
+            <Link to="/about" className="btn btn-secondary">
+              Découvrir la chorale
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Prochains événements */}
-      {!loading && upcomingEvents.length > 0 && (
-        <section className="upcoming-events-section">
-          <div className="container">
-            <h2>Prochains Concerts</h2>
-            <div className="events-grid">
-              {upcomingEvents.map(event => (
-                <div key={event.id} className="event-card">
-                  <h3>{event.title}</h3>
-                  <p className="event-date">{formatDate(event.date)}</p>
-                  <p className="event-location">{event.location}</p>
-                  {event.description && (
-                    <p className="event-description">{event.description}</p>
-                  )}
-                  <Link to="/concerts" className="event-link">
-                    Plus d'informations →
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+      {error && (
+        <div className="error-message">
+          <p>{error}</p>
+        </div>
       )}
 
-      {/* Introduction Section */}
-      <section className="intro-section">
-        <div className="container">
-          <div className="intro-content">
-            <h2>Depuis 2003, une voix sacrée à Madagascar</h2>
+      {/* Événements à venir */}
+      <section className="events-section">
+        <div className="section-header">
+          <h2>Événements à venir</h2>
+          <Link to="/events" className="see-all-link">
+            Voir tous les événements →
+          </Link>
+        </div>
+
+        {upcomingEvents.length > 0 ? (
+          <div className="events-grid">
+            {upcomingEvents.map((event) => (
+              <div key={event.id} className="event-card">
+                <div className="event-date">
+                  {formatDate(event.date)}
+                </div>
+                <h3 className="event-title">{event.title}</h3>
+                <p className="event-description">
+                  {event.description || 'Aucune description disponible'}
+                </p>
+                {event.location && (
+                  <p className="event-location">
+                    📍 {event.location}
+                  </p>
+                )}
+                <Link to={`/events/${event.id}`} className="event-link">
+                  Plus d'informations
+                </Link>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="no-data">
+            <p>Aucun événement à venir pour le moment</p>
+            <Link to="/events" className="btn btn-outline">
+              Voir tous les événements
+            </Link>
+          </div>
+        )}
+      </section>
+
+      {/* Dernières actualités */}
+      <section className="posts-section">
+        <div className="section-header">
+          <h2>Dernières actualités</h2>
+          <Link to="/news" className="see-all-link">
+            Voir toutes les actualités →
+          </Link>
+        </div>
+
+        {recentPosts.length > 0 ? (
+          <div className="posts-grid">
+            {recentPosts.map((post) => (
+              <article key={post.id} className="post-card">
+                <h3 className="post-title">{post.title}</h3>
+                <div className="post-meta">
+                  <span className="post-date">
+                    {formatDate(post.createdAt)}
+                  </span>
+                  {post.author && (
+                    <span className="post-author">par {post.author}</span>
+                  )}
+                </div>
+                <p className="post-excerpt">
+                  {post.content?.substring(0, 150)}...
+                </p>
+                <Link to={`/news/${post.id}`} className="post-link">
+                  Lire la suite
+                </Link>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="no-data">
+            <p>Aucune actualité pour le moment</p>
+          </div>
+        )}
+      </section>
+
+      {/* Section informations */}
+      <section className="info-section">
+        <div className="info-grid">
+          <div className="info-card">
+            <h3>🎵 Répétitions</h3>
             <p>
-              Fondé en 2003 à Antananarivo, le <strong>C.A.S.T. - Chœur Artistique & Spirituel de Tanà</strong> 
-              est un ensemble vocal dont l'essence repose sur le souffle sacré de la musique. 
-              Fruit d'une convergence de vocations artistiques et spirituelles, il rassemble des choristes 
-              issus de toutes les Églises chrétiennes du FFKM — Fiombonan'ny Fiangonana Kristiana eto Madagasikara — 
-              illustrant ainsi une véritable unité œcuménique.
+              Tous les vendredis soirs<br />
+              De 20h30 à 22h30<br />
+              Salle polyvalente de Saint-Thibault
             </p>
-            
-            <div className="mission-grid">
-              <div className="mission-card">
-                <div className="mission-icon">🎵</div>
-                <h3>Mission Artistique</h3>
-                <p>Porter la beauté du chant sacré malgache au plus haut niveau d'exigence</p>
-              </div>
-              
-              <div className="mission-card">
-                <div className="mission-icon">🙏</div>
-                <h3>Mission Spirituelle</h3>
-                <p>Faire de chaque concert une offrande et de chaque voix une prière</p>
-              </div>
-              
-              <div className="mission-card">
-                <div className="mission-icon">🤝</div>
-                <h3>Mission Œcuménique</h3>
-                <p>Unir les traditions chrétiennes dans l'harmonie vocale</p>
-              </div>
-            </div>
           </div>
-        </div>
-      </section>
-
-      {/* In Memoriam Section */}
-      <section className="memoriam-section">
-        <div className="container">
-          <div className="memoriam-content">
-            <h2>🎗️ In Memoriam – Le murmure d'un homme devenu souffle éternel</h2>
-            <div className="memoriam-text">
-              <p>
-                Avant même d'évoquer les fondations visibles du chœur, il est juste de saluer une présence 
-                discrète mais essentielle : <strong>Monsieur Lucien Emmanuel RANDRIANARIVELO (†)</strong>.
-              </p>
-              
-              <blockquote className="tribute-quote">
-                "Misaotra anao, Raiamandreny. Ianao no nandika sy nandray ny feon'ny lanitra ho tenin'ny tanindrazana."
-              </blockquote>
-              
-              <p>
-                Son héritage est immatériel, mais palpable à chaque instant, dans chaque vibration du chœur. 
-                Il ne chantait pas… mais c'est grâce à lui que chacun peut chanter avec clarté et profondeur.
-              </p>
-            </div>
+          
+          <div className="info-card">
+            <h3>👥 Rejoignez-nous</h3>
+            <p>
+              Choristes de tous niveaux bienvenus<br />
+              Pas besoin de savoir lire la musique<br />
+              Passion et motivation suffisent !
+            </p>
+            <Link to="/join" className="btn btn-outline">
+              Nous rejoindre
+            </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Contact Rapide */}
-      <section className="quick-contact">
-        <div className="container">
-          <div className="contact-info">
-            <h3>Rejoignez notre mission sacrée</h3>
-            <div className="contact-details">
-              <p>📞 <strong>+261 34 11 361 57</strong></p>
-              <p>📱 <strong>+261 32 91 828 83</strong> (WhatsApp)</p>
-              <p>📧 <strong>ad-castcantoria@outlook.fr</strong></p>
-            </div>
-            <div className="contact-actions">
-              <Link to="/contact" className="cta-button">Nous Contacter</Link>
-              <Link to="/nous-rejoindre" className="cta-button secondary">Rejoindre le Chœur</Link>
-            </div>
+          
+          <div className="info-card">
+            <h3>📞 Contact</h3>
+            <p>
+              Pour toute information<br />
+              Email: contact@castcantoria.fr<br />
+              Tél: 01 23 45 67 89
+            </p>
           </div>
         </div>
       </section>

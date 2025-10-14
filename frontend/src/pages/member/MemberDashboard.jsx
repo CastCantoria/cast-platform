@@ -1,139 +1,160 @@
-﻿import { useState, useEffect } from 'react';
-import { useAuth } from '../../contexts/AuthContext';
-import { getAllMembers, deleteMember } from '../../services/api';
+﻿import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { membersService, deleteMember } from '../../services/membersService';
 import './MemberDashboard.css';
 
 const MemberDashboard = () => {
-  const { user } = useAuth();
   const [members, setMembers] = useState([]);
-  const [filteredMembers, setFilteredMembers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedRole, setSelectedRole] = useState('all');
-  const [editingMember, setEditingMember] = useState(null);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [memberToDelete, setMemberToDelete] = useState(null);
+  const [deleteLoading, setDeleteLoading] = useState(null);
 
-  // Charger les membres
   useEffect(() => {
-    loadMembers();
+    fetchMembers();
   }, []);
 
-  // Filtrer les membres
-  useEffect(() => {
-    filterMembers();
-  }, [members, searchTerm, selectedRole]);
-
-  const loadMembers = async () => {
+  const fetchMembers = async () => {
     try {
       setLoading(true);
-      const membersData = await getAllMembers();
-      setMembers(membersData);
-    } catch (error) {
-      console.error('Erreur chargement membres:', error);
+      setError('');
+      
+      const result = await membersService.getAllMembers();
+      
+      if (result.error) {
+        throw new Error(result.error);
+      }
+      
+      setMembers(result.members);
+      console.log('✅ Membres chargés:', result.members.length);
+    } catch (err) {
+      console.error('❌ Erreur chargement membres:', err);
+      setError('Erreur lors du chargement des membres: ' + err.message);
     } finally {
       setLoading(false);
     }
   };
 
-  const filterMembers = () => {
-    let filtered = members.filter(member => 
-      member.isActive !== false
-    );
-
-    // Filtre par recherche
-    if (searchTerm) {
-      const term = searchTerm.toLowerCase();
-      filtered = filtered.filter(member =>
-        member.firstName.toLowerCase().includes(term) ||
-        member.lastName.toLowerCase().includes(term) ||
-        member.email?.toLowerCase().includes(term) ||
-        member.choraleRole?.toLowerCase().includes(term)
-      );
+  const handleDeleteMember = async (memberId, memberName) => {
+    if (!window.confirm(`Êtes-vous sûr de vouloir supprimer le membre "${memberName}" ? Cette action est irréversible.`)) {
+      return;
     }
 
-    // Filtre par rôle
-    if (selectedRole !== 'all') {
-      filtered = filtered.filter(member =>
-        member.choraleRole === selectedRole
-      );
-    }
-
-    setFilteredMembers(filtered);
-  };
-
-  const handleEdit = (member) => {
-    setEditingMember(member);
-  };
-
-  const handleSaveEdit = async (updatedMember) => {
     try {
-      // Ici vous appelleriez votre API pour mettre à jour le membre
-      console.log('Membre mis à jour:', updatedMember);
-      setEditingMember(null);
-      await loadMembers(); // Recharger la liste
-    } catch (error) {
-      console.error('Erreur mise à jour membre:', error);
+      setDeleteLoading(memberId);
+      setError('');
+      
+      const result = await deleteMember(memberId);
+      
+      if (result.error) {
+        throw new Error(result.error);
+      }
+      
+      // Mettre à jour la liste localement
+      setMembers(prev => prev.filter(member => member.id !== memberId));
+      
+      // Afficher un message de succès
+      setError(`✅ Membre "${memberName}" supprimé avec succès`);
+      setTimeout(() => setError(''), 5000);
+      
+    } catch (err) {
+      console.error('❌ Erreur suppression membre:', err);
+      setError(`❌ Erreur lors de la suppression: ${err.message}`);
+    } finally {
+      setDeleteLoading(null);
     }
   };
 
-  const handleDeleteClick = (member) => {
-    setMemberToDelete(member);
-    setShowDeleteModal(true);
-  };
-
-  const confirmDelete = async () => {
+  const handleSearch = async (e) => {
+    const term = e.target.value;
+    setSearchTerm(term);
+    
+    if (term.length < 2) {
+      // Si le terme est trop court, recharger tous les membres
+      fetchMembers();
+      return;
+    }
+    
     try {
-      await deleteMember(memberToDelete.id);
-      setShowDeleteModal(false);
-      setMemberToDelete(null);
-      await loadMembers(); // Recharger la liste
-    } catch (error) {
-      console.error('Erreur suppression membre:', error);
+      setLoading(true);
+      const result = await membersService.searchMembers(term);
+      
+      if (result.error) {
+        throw new Error(result.error);
+      }
+      
+      setMembers(result.members);
+    } catch (err) {
+      console.error('❌ Erreur recherche:', err);
+      setError('Erreur lors de la recherche');
+      // En cas d'erreur, filtrer localement
+      const filtered = members.filter(member =>
+        member.name?.toLowerCase().includes(term.toLowerCase()) ||
+        member.email?.toLowerCase().includes(term.toLowerCase()) ||
+        member.role?.toLowerCase().includes(term.toLowerCase()) ||
+        member.voice?.toLowerCase().includes(term.toLowerCase())
+      );
+      setMembers(filtered);
+    } finally {
+      setLoading(false);
     }
   };
 
-  const exportToCSV = () => {
-    const headers = ['Prénom', 'Nom', 'Email', 'Rôle Chorale', 'Type de Voix', 'Date d\'adhésion'];
-    const csvData = filteredMembers.map(member => [
-      member.firstName,
-      member.lastName,
-      member.user?.email || '',
-      member.choraleRole || '',
-      member.voiceType || '',
-      new Date(member.joinDate).toLocaleDateString('fr-FR')
-    ]);
+  // Filtrer les membres localement (alternative)
+  const filteredMembers = members.filter(member =>
+    member.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    member.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    member.role?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    member.voice?.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
-    const csvContent = [
-      headers.join(','),
-      ...csvData.map(row => row.map(field => `"${field}"`).join(','))
-    ].join('\n');
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    link.setAttribute('href', url);
-    link.setAttribute('download', `membres-cast-cantoria-${new Date().toISOString().split('T')[0]}.csv`);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const formatDate = (timestamp) => {
+    if (!timestamp) return 'Non spécifié';
+    
+    try {
+      const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      return new Intl.DateTimeFormat('fr-FR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      }).format(date);
+    } catch (error) {
+      return 'Date invalide';
+    }
   };
 
-  const getRoleStats = () => {
-    const stats = {};
-    filteredMembers.forEach(member => {
-      const role = member.choraleRole || 'Non spécifié';
-      stats[role] = (stats[role] || 0) + 1;
-    });
-    return stats;
+  const getInitials = (name) => {
+    if (!name) return '?';
+    return name
+      .split(' ')
+      .map(part => part.charAt(0))
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
   };
 
-  if (loading) {
+  const getRoleDisplayName = (role) => {
+    const roleMap = {
+      'admin': 'Administrateur',
+      'moderator': 'Modérateur',
+      'member': 'Membre',
+      'choriste': 'Choriste',
+      'directeur': 'Directeur',
+      'chef_de_choeur': 'Chef de Chœur',
+      'accompagnateur': 'Accompagnateur',
+      'secretaire': 'Secrétaire',
+      'tresorier': 'Trésorier'
+    };
+    return roleMap[role] || role;
+  };
+
+  if (loading && members.length === 0) {
     return (
-      <div className="dashboard-loading">
-        <div className="loading-spinner"></div>
-        <p>Chargement des membres...</p>
+      <div className="member-dashboard">
+        <div className="loading-spinner">
+          <div className="spinner"></div>
+          <p>Chargement des membres...</p>
+        </div>
       </div>
     );
   }
@@ -141,282 +162,269 @@ const MemberDashboard = () => {
   return (
     <div className="member-dashboard">
       <div className="dashboard-header">
-        <h1>📊 Tableau de Bord Membres</h1>
-        <p>Gestion des membres actifs de C.A.S.T. Cantoria</p>
+        <h1>Gestion des Membres</h1>
+        <p>Gérez les membres de la chorale C.A.S.T. Cantoria</p>
       </div>
+
+      {/* Messages d'erreur/succès */}
+      {error && (
+        <div className={`message ${error.includes('✅') ? 'success' : 'error'}`}>
+          {error}
+        </div>
+      )}
 
       {/* Statistiques */}
-      <div className="dashboard-stats">
+      <div className="stats-grid">
         <div className="stat-card">
-          <div className="stat-icon">👥</div>
-          <div className="stat-info">
-            <h3>{filteredMembers.length}</h3>
-            <p>Membres actifs</p>
-          </div>
+          <h3>Total Membres</h3>
+          <p className="stat-number">{members.length}</p>
         </div>
-        {Object.entries(getRoleStats()).map(([role, count]) => (
-          <div key={role} className="stat-card">
-            <div className="stat-icon">🎵</div>
-            <div className="stat-info">
-              <h3>{count}</h3>
-              <p>{role}</p>
-            </div>
-          </div>
-        ))}
+        <div className="stat-card">
+          <h3>Choristes Actifs</h3>
+          <p className="stat-number">
+            {members.filter(m => m.status === 'active' || !m.status).length}
+          </p>
+        </div>
+        <div className="stat-card">
+          <h3>Administrateurs</h3>
+          <p className="stat-number">
+            {members.filter(m => m.role === 'admin').length}
+          </p>
+        </div>
+        <div className="stat-card">
+          <h3>En Attente</h3>
+          <p className="stat-number">
+            {members.filter(m => m.status === 'pending').length}
+          </p>
+        </div>
       </div>
 
-      {/* Barre d'outils */}
-      <div className="dashboard-toolbar">
-        <div className="search-section">
-          <div className="search-box">
-            <input
-              type="text"
-              placeholder="Rechercher un membre..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="search-input"
-            />
-            <span className="search-icon">🔍</span>
-          </div>
-
-          <select
-            value={selectedRole}
-            onChange={(e) => setSelectedRole(e.target.value)}
-            className="role-filter"
-          >
-            <option value="all">Tous les rôles</option>
-            <option value="CHORISTE">Choriste</option>
-            <option value="DIRECTEUR">Directeur</option>
-            <option value="CHEF_DE_CHOEUR">Chef de chœur</option>
-            <option value="ACCOMPAGNATEUR">Accompagnateur</option>
-            <option value="SECRETAIRE">Secrétaire</option>
-            <option value="TRESORIER">Trésorier</option>
-          </select>
+      {/* Barre d'actions et recherche */}
+      <div className="dashboard-actions">
+        <Link to="/members/add" className="btn btn-primary">
+          ➕ Ajouter un membre
+        </Link>
+        
+        <div className="search-box">
+          <input
+            type="text"
+            placeholder="Rechercher un membre..."
+            value={searchTerm}
+            onChange={handleSearch}
+            className={`search-input ${searchTerm ? 'search-active' : ''}`}
+          />
+          <span className="search-icon">🔍</span>
         </div>
-
-        <button onClick={exportToCSV} className="export-btn">
-          📥 Exporter CSV
-        </button>
       </div>
 
-      {/* Tableau des membres */}
-      <div className="members-table-container">
-        <table className="members-table">
-          <thead>
-            <tr>
-              <th>Membre</th>
-              <th>Contact</th>
-              <th>Rôle</th>
-              <th>Voix</th>
-              <th>Date d'adhésion</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredMembers.length === 0 ? (
-              <tr>
-                <td colSpan="6" className="no-data">
-                  Aucun membre trouvé
-                </td>
-              </tr>
-            ) : (
-              filteredMembers.map((member) => (
-                <tr key={member.id}>
-                  <td>
-                    <div className="member-info">
-                      <div className="member-avatar">
-                        {member.firstName?.charAt(0)}{member.lastName?.charAt(0)}
-                      </div>
-                      <div className="member-name">
-                        <strong>{member.firstName} {member.lastName}</strong>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <div className="contact-info">
-                      <div>{member.user?.email}</div>
-                      {member.phone && (
-                        <div className="phone">{member.phone}</div>
-                      )}
-                    </div>
-                  </td>
-                  <td>
-                    <span className={`role-badge role-${member.choraleRole?.toLowerCase()}`}>
-                      {member.choraleRole || 'Non spécifié'}
-                    </span>
-                  </td>
-                  <td>
-                    {member.voiceType && (
-                      <span className="voice-type">{member.voiceType}</span>
-                    )}
-                  </td>
-                  <td>
-                    {new Date(member.joinDate).toLocaleDateString('fr-FR')}
-                  </td>
-                  <td>
-                    <div className="action-buttons">
-                      <button
-                        onClick={() => handleEdit(member)}
-                        className="btn-edit"
-                        title="Modifier"
-                      >
-                        ✏️
-                      </button>
-                      <button
-                        onClick={() => handleDeleteClick(member)}
-                        className="btn-delete"
-                        title="Supprimer"
-                      >
-                        🗑️
-                      </button>
-                    </div>
-                  </td>
+      {/* Liste des membres */}
+      <div className="members-section">
+        <h2>Liste des Membres {searchTerm && `(${filteredMembers.length} résultat(s))`}</h2>
+        
+        {filteredMembers.length > 0 ? (
+          <div className="members-table-container">
+            <table className="members-table">
+              <thead>
+                <tr>
+                  <th>Membre</th>
+                  <th>Contact</th>
+                  <th>Rôle</th>
+                  <th>Voix</th>
+                  <th>Statut</th>
+                  <th>Date d'ajout</th>
+                  <th>Actions</th>
                 </tr>
-              ))
+              </thead>
+              <tbody>
+                {filteredMembers.map((member) => (
+                  <tr 
+                    key={member.id} 
+                    className={deleteLoading === member.id ? 'deleting' : ''}
+                  >
+                    <td>
+                      <div className="member-info">
+                        {member.photoURL ? (
+                          <img 
+                            src={member.photoURL} 
+                            alt={member.name}
+                            className="member-avatar"
+                            onError={(e) => {
+                              e.target.style.display = 'none';
+                            }}
+                          />
+                        ) : null}
+                        <div 
+                          className="member-avatar"
+                          style={{ 
+                            display: 'flex',
+                            backgroundColor: '#2E8B57',
+                            color: 'white',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontWeight: 'bold'
+                          }}
+                        >
+                          {getInitials(member.name)}
+                        </div>
+                        <div>
+                          <div className="member-name">
+                            {member.name || 'Nom non renseigné'}
+                          </div>
+                          {member.instrument && (
+                            <div className="voice-type">
+                              🎵 {member.instrument}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="contact-info">
+                        <div>{member.email || 'Non renseigné'}</div>
+                        {member.phone && (
+                          <div className="phone">📞 {member.phone}</div>
+                        )}
+                      </div>
+                    </td>
+                    <td>
+                      <span className={`role-badge ${member.role}`}>
+                        {getRoleDisplayName(member.role)}
+                      </span>
+                    </td>
+                    <td>
+                      {member.voice ? (
+                        <span className="voice-type">
+                          {member.voice}
+                        </span>
+                      ) : (
+                        <span style={{ color: '#6c757d', fontStyle: 'italic' }}>
+                          Non spécifié
+                        </span>
+                      )}
+                    </td>
+                    <td>
+                      <span className={`status-badge ${member.status || 'active'}`}>
+                        {member.status === 'active' ? 'Actif' : 
+                         member.status === 'inactive' ? 'Inactif' : 
+                         member.status === 'pending' ? 'En attente' : 'Actif'}
+                      </span>
+                    </td>
+                    <td>{formatDate(member.createdAt)}</td>
+                    <td>
+                      <div className="action-buttons">
+                        <Link 
+                          to={`/members/edit/${member.id}`}
+                          className="btn-action btn-edit"
+                          title="Modifier"
+                        >
+                          ✏️
+                        </Link>
+                        <Link 
+                          to={`/members/${member.id}`}
+                          className="btn-action btn-view"
+                          title="Voir le profil"
+                        >
+                          👁️
+                        </Link>
+                        <button
+                          onClick={() => handleDeleteMember(member.id, member.name || 'ce membre')}
+                          disabled={deleteLoading === member.id}
+                          className="btn-action btn-delete"
+                          title="Supprimer"
+                        >
+                          {deleteLoading === member.id ? '⏳' : '🗑️'}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="no-members">
+            <p>
+              {searchTerm 
+                ? 'Aucun membre trouvé avec ces critères de recherche' 
+                : 'Aucun membre enregistré pour le moment'
+              }
+            </p>
+            {searchTerm && (
+              <button 
+                onClick={() => {
+                  setSearchTerm('');
+                  fetchMembers();
+                }}
+                className="btn btn-outline"
+              >
+                🔄 Afficher tous les membres
+              </button>
             )}
-          </tbody>
-        </table>
+            {!searchTerm && (
+              <Link to="/members/add" className="btn btn-primary">
+                ➕ Ajouter le premier membre
+              </Link>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Modal d'édition */}
-      {editingMember && (
-        <EditMemberModal
-          member={editingMember}
-          onSave={handleSaveEdit}
-          onCancel={() => setEditingMember(null)}
-        />
-      )}
-
-      {/* Modal de confirmation de suppression */}
-      {showDeleteModal && (
-        <DeleteConfirmationModal
-          member={memberToDelete}
-          onConfirm={confirmDelete}
-          onCancel={() => {
-            setShowDeleteModal(false);
-            setMemberToDelete(null);
-          }}
-        />
-      )}
-    </div>
-  );
-};
-
-// Modal d'édition
-const EditMemberModal = ({ member, onSave, onCancel }) => {
-  const [formData, setFormData] = useState({
-    firstName: member.firstName || '',
-    lastName: member.lastName || '',
-    phone: member.phone || '',
-    choraleRole: member.choraleRole || 'CHORISTE',
-    voiceType: member.voiceType || 'SOPRANO'
-  });
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSave({ ...member, ...formData });
-  };
-
-  return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <h2>✏️ Modifier le membre</h2>
-        <form onSubmit={handleSubmit}>
-          <div className="form-row">
-            <div className="form-group">
-              <label>Prénom</label>
-              <input
-                type="text"
-                value={formData.firstName}
-                onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                required
-              />
-            </div>
-            <div className="form-group">
-              <label>Nom</label>
-              <input
-                type="text"
-                value={formData.lastName}
-                onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                required
-              />
-            </div>
-          </div>
-
-          <div className="form-group">
-            <label>Téléphone</label>
-            <input
-              type="tel"
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            />
-          </div>
-
-          <div className="form-row">
-            <div className="form-group">
-              <label>Rôle dans la chorale</label>
-              <select
-                value={formData.choraleRole}
-                onChange={(e) => setFormData({ ...formData, choraleRole: e.target.value })}
-              >
-                <option value="CHORISTE">Choriste</option>
-                <option value="DIRECTEUR">Directeur</option>
-                <option value="CHEF_DE_CHOEUR">Chef de chœur</option>
-                <option value="ACCOMPAGNATEUR">Accompagnateur</option>
-                <option value="SECRETAIRE">Secrétaire</option>
-                <option value="TRESORIER">Trésorier</option>
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Type de voix</label>
-              <select
-                value={formData.voiceType}
-                onChange={(e) => setFormData({ ...formData, voiceType: e.target.value })}
-              >
-                <option value="SOPRANO">Soprano</option>
-                <option value="ALTO">Alto</option>
-                <option value="TENOR">Ténor</option>
-                <option value="BASS">Basse</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="modal-actions">
-            <button type="button" onClick={onCancel} className="btn-cancel">
-              Annuler
-            </button>
-            <button type="submit" className="btn-save">
-              Enregistrer
-            </button>
-          </div>
-        </form>
+      {/* Instructions et informations */}
+      <div className="dashboard-info">
+        <h3>📋 Guide d'utilisation</h3>
+        <ul>
+          <li><strong>Recherche</strong> : Tapez un nom, email, rôle ou type de voix pour filtrer la liste</li>
+          <li><strong>Modification</strong> : Cliquez sur <span className="btn-action btn-edit" style={{ display: 'inline-flex', margin: '0 4px' }}>✏️</span> pour modifier un membre</li>
+          <li><strong>Visualisation</strong> : Cliquez sur <span className="btn-action btn-view" style={{ display: 'inline-flex', margin: '0 4px' }}>👁️</span> pour voir le profil détaillé</li>
+          <li><strong>Suppression</strong> : Cliquez sur <span className="btn-action btn-delete" style={{ display: 'inline-flex', margin: '0 4px' }}>🗑️</span> pour supprimer un membre (action irréversible)</li>
+          <li><strong>Statuts</strong> : 
+            <span className="status-badge active" style={{ margin: '0 4px' }}>Actif</span> - 
+            <span className="status-badge inactive" style={{ margin: '0 4px' }}>Inactif</span> - 
+            <span className="status-badge pending" style={{ margin: '0 4px' }}>En attente</span>
+          </li>
+        </ul>
       </div>
-    </div>
-  );
-};
 
-// Modal de confirmation de suppression
-const DeleteConfirmationModal = ({ member, onConfirm, onCancel }) => {
-  return (
-    <div className="modal-overlay">
-      <div className="modal-content delete-modal">
-        <h2>🗑️ Confirmer la suppression</h2>
-        <p>
-          Êtes-vous sûr de vouloir supprimer le membre{' '}
-          <strong>{member.firstName} {member.lastName}</strong> ?
-        </p>
-        <p className="warning-text">
-          ⚠️ Cette action est irréversible.
-        </p>
-        <div className="modal-actions">
-          <button onClick={onCancel} className="btn-cancel">
-            Annuler
-          </button>
-          <button onClick={onConfirm} className="btn-delete-confirm">
-            Supprimer
-          </button>
+      {/* Pied de page avec statistiques avancées */}
+      {members.length > 0 && (
+        <div className="dashboard-info">
+          <h3>📊 Statistiques avancées</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginTop: '1rem' }}>
+            <div>
+              <strong>Répartition par rôle :</strong>
+              <ul style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>
+                {Object.entries(
+                  members.reduce((acc, member) => {
+                    const role = member.role || 'member';
+                    acc[role] = (acc[role] || 0) + 1;
+                    return acc;
+                  }, {})
+                ).map(([role, count]) => (
+                  <li key={role}>
+                    {getRoleDisplayName(role)}: {count}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <strong>Répartition par voix :</strong>
+              <ul style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>
+                {Object.entries(
+                  members.reduce((acc, member) => {
+                    const voice = member.voice || 'Non spécifié';
+                    acc[voice] = (acc[voice] || 0) + 1;
+                    return acc;
+                  }, {})
+                ).map(([voice, count]) => (
+                  <li key={voice}>
+                    {voice}: {count}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
